@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Build output
+build/
+dist/
+*.app/
+*.exe
+# Local files
+*.bak
+crash_log*.txt
+.DS_Store
+__MACOSX/
+Thumbs.db
