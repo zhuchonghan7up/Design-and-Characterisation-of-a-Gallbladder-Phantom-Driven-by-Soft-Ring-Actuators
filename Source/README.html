@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: "\2610"; }
+li.checked::marker { content: "\2612"; }
+</style><style>
+body{max-width:1000px;margin:40px auto;padding:0 28px 70px;color:#24312f;background:#fafbf9;line-height:1.85;font-family:"Segoe UI","Microsoft YaHei",-apple-system,"PingFang SC",Arial,sans-serif!important}
+p,li{font-size:16px!important;line-height:1.85!important}h1{font-size:32px;margin:28px 0}h2{font-size:25px;margin-top:40px;border-bottom:1px solid #d7dfdb;padding-bottom:8px}h3{font-size:20px;margin-top:28px}table{width:100%;border-collapse:collapse;background:white;margin:18px 0}td,th{border:1px solid #d9e1de;padding:8px;vertical-align:top}pre{padding:16px;background:#edf1ef;border-radius:6px;overflow-x:auto;line-height:1.5}a{color:#396e79}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:15px}.note{color:#647a72;font-size:14px}
+</style></head><body style=" font-family:'Arial'; font-size:13pt; font-weight:400; font-style:normal;"><nav><a href="README.html">Start</a> · <a href="User_Guide.html">User guide</a> · <a href="Learning_Guide.html">Learning guide</a> · <a href="Release_Notes.html">Release notes</a> · <a href="Verification.html">Verification</a></nav>
+<h1 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:xx-large; font-weight:700;">Phantom Gallbladder Control v1.0 (macOS)</span></h1>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Desktop control software for the soft-ring-actuated gallbladder phantom. It drives the four ring actuators through an Arduino Mega 2560, shows the phantom as an animated 3D model, and records the collected volume and outlet pressure.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">V1.0 is the thesis release. It adds Progressive and Individual hold options. A successful Tare starts a new recording session from zero seconds. It adds a &quot;≈ kPa&quot; field next to every target-PWM field: enter a pressure and the software sets the nearest PWM from the calibration table, and changing the PWM updates the pressure shown (voltage correction must be on). The target PWM limit is 120 (about 71 kPa). All modes default to PWM 77 (about 35 kPa).</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Getting started</span></h2>
+<ol style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Use the program.</span> In <span style=" font-family:'monospace';">Source</span>, double-click <span style=" font-weight:700;">Build App.command</span> once (a few minutes, needs internet). It creates <span style=" font-family:'monospace';">Phantom Gallbladder Control v1.0.app</span> next to the <span style=" font-family:'monospace';">Source</span> folder; from then on, double-click the app.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Run from source.</span> Double-click <span style=" font-weight:700;">Launch Python.command</span>. The first run creates a virtual environment and installs the requirements; if the install fails, the next double-click retries it. The same steps in Terminal:</li></ol>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">python3 -m venv .venv</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python -m pip install -r requirements.txt</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python main.py</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Python 3.11–3.14 is required (install 3.12 or 3.13 from python.org; the python3 that ships with macOS may be too old). On the Mac the Mega appears as a port such as <span style=" font-family:'monospace';">/dev/cu.usbmodem…</span>; if the list is empty, check the USB cable. User settings are stored in <span style=" font-family:'monospace';">~/Library/Preferences/com.phantomlab.GallbladderNativePython.plist</span>.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">If macOS blocks the first launch.</span> A <span style=" font-family:'monospace';">.command</span> file downloaded from the internet or copied from another computer may trigger &quot;cannot verify the developer&quot;. Close the message, open System Settings → Privacy &amp; Security, and click &quot;Open Anyway&quot; at the bottom of the page. Alternatively, run <span style=" font-family:'monospace';">xattr -dr com.apple.quarantine &lt;folder&gt;</span> once on the whole folder in Terminal. An app built on this Mac with Build App.command is not affected.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Documents</span></h2>
+<table border="1" style=" border-collapse:collapse;" cellpadding="4">
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Document</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Contents</span></p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">User_Guide.html</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Buttons, modes, parameters, sensors and troubleshooting</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Learning_Guide.html</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Learning Python from this program, step by step</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Release_Notes.html</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">What changed in this version, and the CSV columns</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Verification.html</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">What has and has not been tested</p></td></tr></table>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Each <span style=" font-family:'monospace';">.html</span> file is generated from the <span style=" font-family:'monospace';">.md</span> file of the same name; either can be read.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Features</span></h2>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Four modes: Peristaltic (P), Tonic (S), Progressive (G) and Individual (N), with parameter editing, locking and Restore Default.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">9600 baud / 8N1 serial link with firmware handshake, run acknowledgement, stop, disconnect handling and a watchdog on both sides.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The phantom's 3D assembly from the original GLB model: rotate, zoom, pan, standard views, axis gizmo and part selection.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Per-tube highlighting, smooth illustrative deformation, draggable pressure labels that are remembered, and a synchronised timeline.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Voltage correction and the PWM → pressure estimate table.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Weight, collected volume and outlet pressure in one window, CSV recording, tare, calibration and automatic stop at a target volume.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">English and Simplified Chinese interface (selector at the top right).</li></ul>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Hardware</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The firmware is in <span style=" font-family:'monospace';">firmware/PumpControlMega/</span>. Upload the updated firmware once for fixed Tonic levels and the new Progressive and Individual hold options. Pins: Tube 1–4 → D5, D6, D7, D8; HX711 CLK = D22, DAT = D24; outlet pressure transducer = A0; 9600 baud.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The firmware is Arduino C++, not Python; &quot;pure Python&quot; refers to the PC application. PySide6 and NumPy are built on compiled libraries, but changing the application only requires Python.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The model motion is illustrative. The pressure shown on the tube cards is estimated from the target PWM through a lookup table; it is not a sensor reading and not an ANSYS result. The measured outlet pressure is shown in the sensor window.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Tests and building</span></h2>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python -m unittest discover -s tests -v</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python -m pip install -r requirements-build.txt</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python build_macos.py</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">On a machine without a desktop session, run <span style=" font-family:'monospace';">export QT_QPA_PLATFORM=offscreen</span> before the widget tests; this checks the widgets and control flow but not GPU rendering. If the Arduino IDE is installed, the AVR integer-width test finds its compiler in <span style=" font-family:'monospace';">~/Library/Arduino15</span>. The build script runs the new app once with <span style=" font-family:'monospace';">--check-install</span> and finally prints <span style=" font-family:'monospace';">APP_PATH=...</span>.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Platform notes</span></h2>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Font sizes are set in pixels (<span style=" font-family:'monospace';">theme.font</span>), so the layout is the same on Windows and the Mac.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">All text files are read and written as UTF-8.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The serial tests use an in-memory virtual port (<span style=" font-family:'monospace';">tests/virtual_serial.py</span>), so they run on macOS, Windows and Linux.</li></ul></body></html>

@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: "\2610"; }
+li.checked::marker { content: "\2612"; }
+</style><style>
+body{max-width:1000px;margin:40px auto;padding:0 28px 70px;color:#24312f;background:#fafbf9;line-height:1.85;font-family:"Segoe UI","Microsoft YaHei",-apple-system,"PingFang SC",Arial,sans-serif!important}
+p,li{font-size:16px!important;line-height:1.85!important}h1{font-size:32px;margin:28px 0}h2{font-size:25px;margin-top:40px;border-bottom:1px solid #d7dfdb;padding-bottom:8px}h3{font-size:20px;margin-top:28px}table{width:100%;border-collapse:collapse;background:white;margin:18px 0}td,th{border:1px solid #d9e1de;padding:8px;vertical-align:top}pre{padding:16px;background:#edf1ef;border-radius:6px;overflow-x:auto;line-height:1.5}a{color:#396e79}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:15px}.note{color:#647a72;font-size:14px}
+</style></head><body style=" font-family:'Arial'; font-size:13pt; font-weight:400; font-style:normal;"><nav><a href="README.html">Start</a> · <a href="User_Guide.html">User guide</a> · <a href="Learning_Guide.html">Learning guide</a> · <a href="Release_Notes.html">Release notes</a> · <a href="Verification.html">Verification</a></nav>
+<h1 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:xx-large; font-weight:700;">Phantom Gallbladder Control v1.0 — Release Notes</span></h1>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Progressive and Individual now have separate Hold checkboxes. Upload the updated PumpControlMega.ino once for both modes to report the holding phase. Individual also supports continuous output on older firmware using zero exhaust time. A successful Tare clears the sensor history and resets elapsed time. Active CSV recording continues in a new file.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">macOS version</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Same source code as the Windows version. The first time, double-click Build App.command in Source to create Phantom Gallbladder Control v1.0.app, or double-click Launch Python.command to run directly from the source. The first run needs internet and Python 3.11 or newer.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Changes in v1.0</span></h2>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Every target-PWM field has a &quot;≈ kPa&quot; field next to it. Enter a pressure and the software sets the nearest whole PWM from the calibration table (PWM 77 corresponds to about 35 kPa); changing the PWM updates the pressure shown. Needs voltage correction on.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The interface and command validation accept target PWM values up to 120 (about 71 kPa), matching the calibrated firmware limit. Restore Default sets the target or ramp maximum to 77 (about 35 kPa) in every mode.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The window title, the <span style=" font-family:'monospace';">software_version</span> CSV column and the app name all read v1.0.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Tonic can run at a fixed level: set the Starting target PWM equal to the Maximum target PWM (the PWM increment may then be 0). All four tubes switch on for the step duration and off for the off interval, and repeat until Stop or the target volume; each on/off pair counts as a cycle. <span style=" font-weight:700;">The firmware in </span><span style=" font-family:'monospace';">firmware/PumpControlMega/</span><span style=" font-weight:700;"> was updated for this and must be uploaded to the Mega again</span>; the updated firmware also handles Progressive and Individual holds.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The sensor window is now called &quot;Weight / Volume &amp; Pressure&quot; and has its own Start / Apply and Stop all buttons.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Messages that asked for a specific &quot;v1.x.x firmware&quot; now say &quot;V1 firmware&quot;, meaning the firmware in this package's firmware folder.</li></ul>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">macOS package</span></h2>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Chinese file names that appeared garbled after unzipping on Windows have been fixed.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The .command scripts are executable again.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The duplicated nested folder has been removed.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">All documents and code comments are now in English, and the documents describe Mac paths and steps. The program's interface still offers English and Simplified Chinese.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The Help menu now opens the documents in this package (User guide, Learning guide, Release notes).</li></ul>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">v1.2.3: run configuration in the CSV</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Start CSV recording and Export CSV add the complete configuration of the actual run to every row; the existing sensor, calibration and cycle-count columns are kept. The Mega reports the configuration after it accepts a command, and it is matched to the sensor data by <span style=" font-family:'monospace';">run_id</span>, not taken from whatever the window shows at export time. Each run keeps its own configuration, also after a mode change or a new Start.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The firmware in <span style=" font-family:'monospace';">Source/firmware/PumpControlMega/PumpControlMega.ino</span> must be uploaded for <span style=" font-family:'monospace';">firmware_confirmed</span> configurations. Data recorded with older firmware cannot be filled in afterwards; their <span style=" font-family:'monospace';">config_status</span> is <span style=" font-family:'monospace';">unavailable</span> and the parameters are empty. Before uploading, stop the outputs and quit the control software; in the Arduino IDE choose the Mega 2560 and its port; close the Serial Monitor before connecting again.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Main columns (the <span style=" font-family:'monospace';">config_</span> prefix means the settings of this run, not the instantaneous output):</p>
+<table border="1" style=" border-collapse:collapse;" cellpadding="4">
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Column</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Meaning</span></p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_status</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">firmware_confirmed</span> = confirmed by the firmware; <span style=" font-family:'monospace';">unavailable</span> = no matching configuration</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_mode_name</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Peristaltic, Tonic, Progressive sequential inflation or Individual</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_command</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The complete start command, for exact checking</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_target_pwm</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">P target; Tonic / Progressive maximum (not the instantaneous PWM during a ramp)</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_initial_pwm</span> / <span style=" font-family:'monospace';">config_lower_pwm</span> / <span style=" font-family:'monospace';">config_pwm_step</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Starting value, lower limit, step</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_step_duration_ms</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Tonic hold per step</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_on_ms</span> / <span style=" font-family:'monospace';">config_cycle_ms</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Peristaltic on time and cycle</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_tube1_start_ms</span> … <span style=" font-family:'monospace';">config_tube4_start_ms</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Peristaltic start offset of each tube</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_off_interval_ms</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Tonic off interval</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_channel_interval_ms</span> / <span style=" font-family:'monospace';">config_peak_hold_ms</span> / <span style=" font-family:'monospace';">config_recovery_ms</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Progressive channel interval, extra hold at the peak, recovery after release</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_tube_selection_mask</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Individual tubes taking part: 1/2/4/8 = Tube 1/2/3/4, added together</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_compensation_mask</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Voltage-correction channels: 15 = all four, 0 = off</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_hold_max</span> / <span style=" font-family:'monospace';">config_hold_cycle</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hold at maximum / hold after one cycle: 1 = on, 0 = off</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_ramp_enabled</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Ramped inflation on or off</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_ramp_initial_pwm</span> / <span style=" font-family:'monospace';">config_ramp_pwm_step</span> / <span style=" font-family:'monospace';">config_ramp_step_ms</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Ramp start, step and step time</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_auto_stop_enabled</span> / <span style=" font-family:'monospace';">config_auto_stop_target_g</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Automatic stop at this Start, and the target mass actually sent to the Mega (a mass threshold, not a pressure threshold; volume and mass are converted with <span style=" font-family:'monospace';">density_g_ml</span>)</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">config_tube1_target_pwm</span>, <span style=" font-family:'monospace';">config_tube1_on_ms</span>, <span style=" font-family:'monospace';">config_tube1_off_ms</span>, …</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Individual settings of each tube, including unselected tubes; see the selection mask for the tubes that ran</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">connection_id</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Identifies the serial connection; with <span style=" font-family:'monospace';">run_id</span> it separates the runs</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">software_version</span> / <span style=" font-family:'monospace';">serial_baudrate</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Software version and baud rate</p></td></tr></table>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Parameters that do not apply, or are switched off, are left empty; on/off columns keep 0 or 1. Settings of other modes are not written. The calibration columns (<span style=" font-family:'monospace';">density_g_ml</span>, <span style=" font-family:'monospace';">counts_per_g</span>, <span style=" font-family:'monospace';">adc_reference_v</span>, <span style=" font-family:'monospace';">pressure_zero_v</span>, <span style=" font-family:'monospace';">pressure_full_scale_v</span> and so on) still record the calibration in force for each sample.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Suggested use: start CSV recording, then press Start; after Stop, wait for the last data, then stop recording. Every Start / Apply opens a new <span style=" font-family:'monospace';">run_id</span>. You can record each experiment in its own CSV, or split one file into runs by <span style=" font-family:'monospace';">connection_id</span> and <span style=" font-family:'monospace';">run_id</span>.</p></body></html>

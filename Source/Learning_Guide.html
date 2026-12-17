@@ -1,0 +1,432 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: "\2610"; }
+li.checked::marker { content: "\2612"; }
+</style><style>
+body{max-width:1000px;margin:40px auto;padding:0 28px 70px;color:#24312f;background:#fafbf9;line-height:1.85;font-family:"Segoe UI","Microsoft YaHei",-apple-system,"PingFang SC",Arial,sans-serif!important}
+p,li{font-size:16px!important;line-height:1.85!important}h1{font-size:32px;margin:28px 0}h2{font-size:25px;margin-top:40px;border-bottom:1px solid #d7dfdb;padding-bottom:8px}h3{font-size:20px;margin-top:28px}table{width:100%;border-collapse:collapse;background:white;margin:18px 0}td,th{border:1px solid #d9e1de;padding:8px;vertical-align:top}pre{padding:16px;background:#edf1ef;border-radius:6px;overflow-x:auto;line-height:1.5}a{color:#396e79}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:15px}.note{color:#647a72;font-size:14px}
+</style></head><body style=" font-family:'Arial'; font-size:13pt; font-weight:400; font-style:normal;"><nav><a href="README.html">Start</a> · <a href="User_Guide.html">User guide</a> · <a href="Learning_Guide.html">Learning guide</a> · <a href="Release_Notes.html">Release notes</a> · <a href="Verification.html">Verification</a></nav>
+<h1 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:xx-large; font-weight:700;">Learning Python from This Program: A Complete Route</span></h1>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">This guide is for readers with a background in mechanics, electronics or lab work who are new to software engineering. The goal is not to memorise the code but to be able to answer two questions: how does a parameter get from an input field to a valve, and how does a valve's state become a number, a colour and an animation on the screen?</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The PC side of this version is written entirely in Python. You will still meet Qt, NumPy, OpenGL and a serial protocol, but you can learn them all through one programming language. &quot;Pure Python&quot; does not mean &quot;no libraries&quot;, nor that everything underneath is Python source. The hardware firmware remains Arduino C++, and the 3D model is a GLB data file.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">0. Setting up</span></h2>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">0.1 App, source code and interpreter</span></h3>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">Phantom Gallbladder Control v1.0.app</span>: the program built on the Mac; double-click to use it.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">Source</span>: the source code you can change. Learn from this copy.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">main.py</span>: the entry point of the source code.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Python interpreter: the program that runs <span style=" font-family:'monospace';">.py</span> files.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv</span>: the project's virtual environment, which keeps its dependencies separate.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">requirements.txt</span>: the list of third-party packages to install; it does not start anything.</li></ul>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">If you change a title in the source and then open the old <span style=" font-family:'monospace';">.app</span>, the title does not change, because the app contains its own packaged copy. Always run the source while learning.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">0.2 Opening Terminal in the folder</span></h3>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Open Terminal, type <span style=" font-family:'monospace';">cd </span> (with a space after cd), drag the Source folder from Finder into the Terminal window and press Return. This avoids typing a long path with spaces. The easiest route of all is to double-click <span style=" font-family:'monospace';">Launch Python.command</span> in Source, which performs the three steps below for you.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Type <span style=" font-family:'monospace';">pwd</span> and press Return to check the current folder. Type <span style=" font-family:'monospace';">ls</span>; you should see <span style=" font-family:'monospace';">main.py</span>, <span style=" font-family:'monospace';">window.py</span>, <span style=" font-family:'monospace';">requirements.txt</span> and so on.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Then run, one line at a time:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">python3 -m venv .venv</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python -m pip install -r requirements.txt</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python main.py</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The first line creates the environment and is needed only once. The second installs the dependencies and needs internet the first time. The third is what you use every time you run the program. Because it names the environment's interpreter directly, you do not need to run activate first.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">-m</span> tells Python to run a module, for example pip. <span style=" font-family:'monospace';">pip install</span> installs third-party libraries, and <span style=" font-family:'monospace';">-r</span> reads the list from a file.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">0.3 Opening the project in PyCharm</span></h3>
+<ol style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Use File → Open to open the whole Source folder (the one containing main.py).</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Search the settings for Python Interpreter.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Add an existing local interpreter and choose <span style=" font-family:'monospace';">.venv/bin/python</span> inside Source.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Open main.py and press Run. The first time, you can right-click main.py and choose Run.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Debug uses the same <span style=" font-family:'monospace';">.venv/bin/python</span>. You do not need Tkinter; this project does not use it.</li></ol>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">If the dependencies were installed into a different Python, the editor may show red underlines or the program may fail with ModuleNotFoundError. To check, type this in PyCharm's Python Console:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">import sys</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">print(sys.executable)</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The output should point to this project's <span style=" font-family:'monospace';">.venv</span>. Which interpreter runs the code matters more than whether Python is installed on the computer.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">0.4 Suggested pace</span></h3>
+<table border="1" style=" border-collapse:collapse;" cellpadding="4">
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Stage</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Suggested time</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Goal</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Evidence of completion</span></p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">1</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">1–2 sessions of 30–60 min</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Variables, lists, dictionaries, functions, classes</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">You can explain Valve and self, and change a title and a colour</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">2</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">2–3 sessions</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Qt widgets, layouts, signals, the event loop</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">You can build a small window whose button changes a PWM number</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">3</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">2–3 sessions</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Parameters, validation, protocol</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">You can work out the four tubes' PWM at a given moment</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">4</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">2–3 sessions</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Serial link, threads, acknowledgements, time-outs</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">You can draw the flow from pressing Start to receiving STATE</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">5</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">As far as you like</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Arrays, coordinates, meshes, deformation, rendering</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">You can adjust the animation scale and know it is not real pressure</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">6</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">1–2 sessions</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Tests, packaging, explaining the design</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">You run the tests, build the app and give a 5-minute overview</p></td></tr></table>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The times are a guide, not a deadline. 3D graphics is a field of its own; you can use it and change its parameters before learning the maths.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">1. A map of the source code</span></h2>
+<table border="1" style=" border-collapse:collapse;" cellpadding="4">
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">File</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Responsibility</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Reading order</span></p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">main.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Creates the application, theme and window; starts the event loop</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">1</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">theme.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Colours, fonts, Qt palette</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">2</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">window.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Buttons, input fields, layout, UI events</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">3</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">protocol.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Default parameters, validation, building serial commands</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">4</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">motion.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Mode timing, voltage correction, pressure estimate, motion response</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">5</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">storage.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Saving parameters and label positions</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">6</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">controller.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Connection state, firmware handshake, acknowledgements, time-outs</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">7</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">serial_backend.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Serial reading and writing on a background thread</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">8</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">chart.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Drawing the curves with QPainter</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">9</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">model_data.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Reading the GLB, assembly transforms, deformation fields</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">10</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">viewer.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">3D drawing, camera, labels, picking</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">11</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">build_macos.py</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Packaging the source and dependencies into a macOS app</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Last</p></td></tr></table>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">tests/</span> holds the automated tests; <span style=" font-family:'monospace';">lessons/</span> holds stand-alone exercises that never drive the hardware; <span style=" font-family:'monospace';">assets/</span> holds the model, icons and mappings; <span style=" font-family:'monospace';">firmware/</span> holds the Mega firmware. Do not start by reading viewer.py line by line; begin with main.py and the exercises.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">2. Basic vocabulary</span></h2>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">2.1 Variables, lists and dictionaries</span></h3>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">pwm = 80</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">values = [80, 1000, 2000, 0, 500, 1000, 1500]</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">names = {'P': 'Peristaltic', 'S': 'Tonic'}</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">A variable binds a name to an object. A list stores values in order, so <span style=" font-family:'monospace';">values[0]</span> is the PWM and <span style=" font-family:'monospace';">values[1]</span> is the run duration. Indices start at 0.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">A dictionary looks values up by key: <span style=" font-family:'monospace';">names['P']</span> gives <span style=" font-family:'monospace';">Peristaltic</span>. A dictionary is not a function; <span style=" font-family:'monospace';">DEFAULTS</span>, <span style=" font-family:'monospace';">FIELDS</span> and <span style=" font-family:'monospace';">NAMES</span> are data. Functions read this data, create the input fields and set their text, and that is what forms the UI.</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">copy = list(values)</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">copy[0] = 90</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Changing the copy does not change the original <span style=" font-family:'monospace';">values</span>. The program copies parameters in the same way when a run starts, so that numbers you are still typing cannot silently change a run in progress.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">2.2 Functions and return values</span></h3>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">def voltage(pwm):</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">    return pwm * 5 / 255</span></pre>
+<pre style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:'monospace';"><br /></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">result = voltage(80)</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">def</span> defines a function, <span style=" font-family:'monospace';">pwm</span> is its parameter, 80 is the argument, and <span style=" font-family:'monospace';">return</span> hands the result back to the caller. <span style=" font-family:'monospace';">print</span> displays text; it is not the same as return.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">2.3 Classes, objects and self</span></h3>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Run:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python lessons/01_valve_class.py</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The <span style=" font-family:'monospace';">Valve</span> class describes what data an object of that kind holds and what it can do. <span style=" font-family:'monospace';">valve1 = Valve('Tube 1')</span> creates an instance. <span style=" font-family:'monospace';">__init__</span> initialises that instance: <span style=" font-family:'monospace';">self.name</span> becomes Tube 1 and <span style=" font-family:'monospace';">self.pwm</span> becomes 0.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">valve1</span> is not the string Tube 1; it is a variable referring to the Valve object. Tube 1 is the object's name attribute.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">valve1.set_pwm(80)</span> calls a method, and Python passes valve1 in as self automatically. It is equivalent to <span style=" font-family:'monospace';">Valve.set_pwm(valve1, 80)</span>. self has not disappeared; you just do not write it.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Each instance has its own pwm attribute, so changing valve1 does not change valve2. The exercise only changes values in memory; it does not drive a valve.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">2.4 Inheritance and existing libraries</span></h3>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">from PySide6.QtWidgets import QApplication, QMainWindow</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">class MainWindow(QMainWindow):</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">    ...</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">PySide6 is a package, QtWidgets is a module inside it, and QApplication and QMainWindow are classes the library already provides. MainWindow is a class defined in this project; it inherits the window behaviour of QMainWindow and adds its own interface.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">A module can contain classes, functions and constants; not every module needs a class. &quot;Library&quot; is a loose word, so not every Python file fits neatly into library → module → class.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">2.5 main and the entry check</span></h3>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">if __name__ == '__main__':</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">    sys.exit(main())</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">When a file is run directly, <span style=" font-family:'monospace';">__name__</span> is <span style=" font-family:'monospace';">'__main__'</span>, so main is called. When the file is imported by another file, main does not run. This pattern is common but not required in every file; protocol.py is a module that others import, so it does not open a window itself.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">3. A first window: events and buttons</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Run <span style=" font-family:'monospace';">lessons/02_first_window.py</span>. Ignore the hundreds of layout lines in the main program for now and look only at this small window.</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">app = QApplication(sys.argv)</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">window = PracticeWindow()</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">window.show()</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">app.exec()</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QApplication manages the application and its event loop. show asks for the window to be displayed. exec enters the loop and waits for events: mouse, keyboard, timers, repainting. The program does not run one block of control logic from top to bottom; it runs a function whenever an event arrives.</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">button.clicked.connect(self.increase)</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">clicked is a signal and increase is the function connected to it, often called a slot. You pass the function itself, not <span style=" font-family:'monospace';">self.increase()</span>; with the brackets the function would run immediately, which is usually not what you want.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">self.readout.setText(...)</span> changes the text shown. To make the number change, first change the variable and then update the display; a widget does not notice changes to ordinary Python variables by itself.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 2A:</span> change the step from 10 to 5. Two clicks should then show 10.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 2B:</span> add a Stop button connected to a new method that sets self.pwm to 0 and updates the readout.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 2C:</span> change the window title to your name. resize(400, 250) sets the normal window size, not a maximum; setMinimumSize sets the minimum; showMaximized shows the window maximised.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">4. Changing the main window: text, colour, layout</span></h2>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">4.1 Finding the code</span></h3>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">In PyCharm, search the whole project for a string that appears in the window, for example <span style=" font-family:'monospace';">Motion protocol</span> or <span style=" font-family:'monospace';">Connect Mega</span>. On the Mac the shortcut is usually ⌘⇧F (Command+Shift+F); otherwise use Edit → Find → Find in Files. When you know a function name, use Find Usages or Go to Declaration; ⌘-click on a name usually jumps to its definition.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Do not search only main.py: the interface lives in window.py. Keeping the main file short is a deliberate separation of responsibilities.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">4.2 Changing text</span></h3>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">In window.py, search for:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">self.setWindowTitle('Phantom Gallbladder Control v1.0')</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Change the text in quotes and run main.py again; the title bar should change. The large heading inside the window is a different label call in build_ui, not the same text.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">NAMES sets the mode names, FIELDS the input labels and DESCRIPTIONS the explanatory text. They are ordinary Python dictionaries. Do not change the protocol keys P/S/G/N unless you also understand the firmware protocol.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">4.3 Changing colours</span></h3>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">BG</span>, <span style=" font-family:'monospace';">INK</span>, <span style=" font-family:'monospace';">MUTED</span> and <span style=" font-family:'monospace';">ACCENT</span> in theme.py are hexadecimal RGB colours. In <span style=" font-family:'monospace';">#737ba4</span>, red is 0x73, green 0x7b and blue 0xa4. QColor reads this string directly.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">ACCENT changes the highlight colour of the main button. The first string in COLORS changes Tube 1's text, label and model highlight; CHART_COLORS controls the four curves separately.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">A Qt palette assigns roles such as text colour, background and button colour to the widgets. This version has no CSS file and no QSS style strings; it uses the Python QPalette, QFont and QPainter APIs.</p>
+<h3 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:large; font-weight:700;">4.4 Layouts</span></h3>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QVBoxLayout: stacks items vertically.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QHBoxLayout: arranges items horizontally.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QGridLayout: arranges items in rows and columns.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QScrollArea: lets the content scroll when it does not fit.</li></ul>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">In <span style=" font-family:'monospace';">columns.addLayout(left, 10)</span> and <span style=" font-family:'monospace';">columns.addLayout(right, 11)</span>, the numbers are stretch factors: they share out spare space in proportion. They are not pixels.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">setContentsMargins(30, 24, 30, 20)</span> sets the left, top, right and bottom margins; <span style=" font-family:'monospace';">setSpacing(18)</span> sets the gap between items. Let the layouts manage sizes rather than giving every widget fixed screen coordinates.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 4A:</span> change the size-25 heading to 22 and confirm that the heading inside the window changes.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 4B:</span> change the column ratio from 10:11 to 1:1.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 4C:</span> give Stop all a clearer name while keeping it connected to <span style=" font-family:'monospace';">self.controller.stop</span>. A button's text and the method it calls are two separate things.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">5. How parameters become a command</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Run:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python lessons/03_protocol_and_pressure.py</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">In protocol.py, DEFAULTS holds the starting list for each mode, validate checks it, and run_command combines valid values into a string.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">For example, the P defaults give:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">RUN P 77 1000 2000 0 500 1000 1500 15</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The final 15 is the voltage-correction channel bitmask: binary 1111 means all four tubes. 1 = 0001 means the first tube only; 0 = 0000 means none. The first parameter of N is also a channel mask, but it means &quot;which tubes take part&quot;; do not confuse it with the correction mask at the end.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The data flow is:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">QSpinBox input</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">  → set_value updates settings</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">  → Start is pressed</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">  → validated_values / validate checks the values</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">  → run_command builds the string</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">  → Controller.run</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">  → SerialBackend worker thread sends it</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">  → the Mega firmware parses it and drives the pins</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Why validate? An input field can limit a single number, but it cannot by itself enforce a rule across fields such as &quot;On time shorter than Cycle&quot;. validate collects the protocol rules in one place, and it can be tested without opening the window.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 5A:</span> in the offline exercise only, change the P cycle to 3000 and look at the printed result.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 5B:</span> set on to 4000 with cycle still 2000 and call run_command; you should get a ValueError. The exception tells you the parameters break a rule.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 5C:</span> what is binary 0101 in decimal, and which tubes does it select? Answer: 5, Tube 1 and Tube 3.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">6. Computed timing versus the real hardware</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">motion.sample is a pure function: the same input always gives the same output, and it neither touches the hardware nor depends on the window.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The core test for P mode is:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">(t + cycle - start) % cycle &lt; on_time</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">%</span> is the remainder (modulo); it wraps time back to the start of the cycle. Adding cycle makes an on-period carried over from the previous cycle come out correctly. With the defaults at elapsed = 0, Tube 4 gives <span style=" font-family:'monospace';">(0 + 2000 - 1500) % 2000 = 500</span>, and 500 &lt; 1000, so it is on.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">During a real hardware run, the software does not use the local sample to pretend to know the Mega's output. The Controller parses the STATE messages it receives, takes the target PWM, the actual output PWM and the elapsed time, and displays them. That way a watchdog stop or any firmware state change shows up in the window.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Example STATE message:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">STATE,P,0,80,0,0,80,108,0,0,108,50,15</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">In order: marker, mode, phase, the four target PWMs, the four actual output PWMs, elapsed milliseconds and correction mask. A target of 80 and an output of 108 can coexist because voltage correction changes the value actually sent to the driver.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The PWM shown on each card is the target PWM; hover over it to see the actual output. The pressure is also looked up from the target. To base it on something else you would need a new calibration, not just a different array index.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">7. Timers, motion response and the chart</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Run <span style=" font-family:'monospace';">lessons/04_timer_and_motion.py</span>. This exercise shows only the chart, without the serial link or the 3D model.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QTimer emits a timeout signal at a set interval; 50 ms is about 20 times per second. A timer is not a real-time hardware clock: drawing and system scheduling can stretch the interval, so the program measures real elapsed time with <span style=" font-family:'monospace';">time.monotonic()</span>.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">monotonic is a clock that only moves forward and is unaffected by changes to the system date. Keep the units consistent: Python gives seconds here and the protocol uses milliseconds, so multiply by 1000.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The main window updates the animation about every 33 ms. Hardware data arrives with each status message from the firmware.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">MotionTrace does not treat a PWM step as an instant full contraction. It uses:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">next = desired + (current - desired) × exp(-ln(20) × dt / settle95)</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">When dt = settle95, one twentieth of the difference remains, so about 95% of the change is complete. settle95 defaults to 1500 ms for inflation and 2000 ms for release. desired = target PWM / 120, limited to 0–1.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 7A:</span> in motion.py, change inflate95_ms from 1500 to 3000; the curve should approach the target more slowly. This changes only the illustration, not how fast the rings really inflate.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 7B:</span> in the offline chart exercise, change mode P to S and DEFAULTS['P'] to DEFAULTS['S']; the four curves should coincide.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">In chart.py, QPainter is the pen. The x coordinate maps time onto the horizontal axis and the y coordinate maps the 0–1 motion level onto the screen height. Screen y grows downwards, hence <span style=" font-family:'monospace';">bottom - level * height</span>.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The model and the chart read the same trace, so they are not two animations each guessing the timing. When hardware data stops, the trace extrapolates for at most 250 ms and then holds its level, so no motion is drawn without data.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">8. Why communication runs on a thread</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The UI (main) thread handles clicks, drawing and the event loop. Reading the serial port may have to wait for the device. If a button handler read the port in an endless while loop, the window would freeze.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">serial_backend.py uses the standard threading module to create a worker thread and a queue.Queue to receive requests from the window. Only this thread opens, reads, writes and closes the port, which avoids conflicts.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The Controller's <span style=" font-family:'monospace';">packet</span> is a Qt Signal. When the worker thread calls emit, a QueuedConnection schedules the handler on the main thread, so on_packet can safely update the state and notify the window.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Flow:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">Main thread:   button → Controller → request queue</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">Worker thread: take request → serial write/read → emit packet</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">Main thread:   on_packet → on_line → state signal → accept_state → update display</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Three different stages must be kept apart:</p>
+<ol style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The user presses Start: an intention.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The serial write succeeds: the bytes have been handed to the serial system.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">OK,RUN arrives: the firmware has explicitly confirmed the command.</li></ol>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The pending attribute records that a confirmation is awaited; Start is disabled meanwhile, but Stop always works. On a time-out the program requests a stop and disconnects; an unconfirmed connection is never treated as a normal run.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 8A:</span> set a breakpoint in Controller.run and inspect mode, values and mask. Use the automated tests or the offline exercises; no device is needed.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 8B:</span> read test_controller.py and find the line in which the simulated Mega answers PING with its version. See how the test covers the communication flow without hardware.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">9. Debugging and finding errors</span></h2>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Breakpoint: pauses the program at a line.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Step over: runs the current line, usually without entering functions.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Step into: enters the function being called.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Variables: shows local variables and the attributes of self.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Traceback: the chain of calls behind an exception. Read the exception type and message at the end, then look upwards for your own line of code.</li></ul>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Start by debugging lessons/03_protocol_and_pressure.py: stop at the sample call and look at elapsed and targets. This is easier than pausing the GUI and the serial thread together.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">When debugging with real hardware, pausing the UI for long stops the KEEPALIVE messages and triggers the communication time-out. This is intended. Do not switch off the firmware watchdog for debugging; debug the pure functions first.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Common errors: NameError means a name was not found; ModuleNotFoundError means a missing dependency or the wrong interpreter; TypeError means an argument of the wrong type; ValueError means the type is fine but the value is not allowed; IndentationError means the indentation structure is wrong.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">10. How the 3D model gets into the program</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Run <span style=" font-family:'monospace';">lessons/05_inspect_model.py</span>. Expected output: 169 parts, 475,668 triangles, and 40 parts per tube.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">GLB is a binary glTF container. It holds a JSON description and binary data. The JSON tells the program which data are positions, normals and triangle indices, and which assembly node each part belongs to.</p>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Vertex: a point in 3D.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Triangle: three vertex indices.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Normal: a direction that affects the lighting.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Mesh: the surface data of one part.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Node: an assembly node, which can carry a transform and child nodes.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Transform: a change of coordinates, such as a translation, rotation or scaling.</li></ul>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Assembly in model_data.py reads the GLB and creates a Part object for each part. node_matrix accumulates the assembly transforms, so the parts are not all placed at the origin. tube-mapping.json assigns NAUO3–NAUO6 to the four tubes.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The model is not drawn point by point in Python, and STEP is not re-imported or solved at run time. The GLB was produced earlier from the CAD model; this program only reads it. The reader supports only the uncompressed indexed triangle meshes this model uses; it is not a general GLB loader.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">NumPy performs operations on whole arrays. A part's vertices form an N×3 array, one vertex per row. Multiplying the whole batch by a matrix is much better suited to real-time updates than a Python for-loop over every point.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">11. How the motion is produced</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Assembly.prepare_deformation computes five displacement fields for each part in advance: one for the whole body (Tonic) and one local field per tube. Each frame then adds them with five weights:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">current vertex = original vertex + Σ(current motion weight × matching displacement field)</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">This is close to morphing (blend shapes). It does not call ANSYS and does not solve a finite-element model each frame.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The local weights fall off with distance from the tube centre through a smooth Gaussian, so nothing bends abruptly. Every part uses the same spatial rule: vertices at the same position get the same displacement, which keeps the connectors in contact with the tubes.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">deform(mode, levels, reference)</span> takes the current mode, the four motion levels and a reference amplitude (fixed at 30 in this version). P uses twice the visual gain, S three times and G/N once, all multiplied by 0.70, following the earlier version's illustrative scaling.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 11A:</span> find <span style=" font-family:'monospace';">.70</span> in the amplitude and change it to <span style=" font-family:'monospace';">.50</span>. The model deforms less, but the curves do not change. This shows that the motion response and the visual magnification are separate layers.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">Exercise 11B:</span> by reading the code only, explain why two touching parts at the same coordinates do not separate, as they could if one part were scaled on its own.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QOpenGLWidget in viewer.py provides the native drawing area. Python passes vertices, normals and indices to Qt's OpenGL functions and the graphics card rasterises the triangles. Lighting, projection and the camera are not drawn by Python; the code configures the drawing system underneath.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">This version uses the OpenGL 2.1 fixed-function pipeline, so no GLSL shaders are needed. It suits teaching and demonstration on Windows and Mac desktops, but OpenGL has a limited future on some platforms; the renderer could be replaced later without rewriting protocol, controller or motion.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">12. The maths behind the interaction (can wait)</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Rotation: mouseMoveEvent reads the mouse movement and updates yaw and pitch. Zoom: wheelEvent changes zoom. Pan: dragging with the right button changes pan. Each change requests a redraw.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Projection: a 3D point is multiplied by the view matrix, then by the perspective matrix, divided by the homogeneous coordinate w, and finally mapped to window pixels. The pressure labels need this chain so that their leader lines stay attached to the moving tubes.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Picking: the 2D mouse position is unprojected into a 3D ray, the ray is intersected with the triangles, and the nearest hit part is selected. This is more accurate than choosing the part whose centre is nearest to the mouse.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The normals are the original mesh normals and are used for illustrative shading; they are not recomputed after deformation. This is one of the visual approximations; it does not affect the control protocol.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">13. What an API is</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">API stands for Application Programming Interface. It need not be a web API, and it need not need a key.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Examples in this program:</p>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">QPushButton.setText()</span> is an API provided by Qt.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">Controller.run(mode, values, mask)</span> is a Python method interface defined here.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">SerialBackend.submit(...)</span> is the entry point for requests between threads.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">RUN ...</span> and <span style=" font-family:'monospace';">STATE,...</span> form the serial protocol agreed between the PC and the firmware.</li></ul>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">An earlier hybrid version needed QWebChannel so that JavaScript could call Python. In this version both sides are Python objects that call methods and emit Qt signals directly, so that bridge is gone. No HTTP server, account or API key is involved.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">14. Understanding the automated tests</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Run:</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python -m unittest discover -s tests -v</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Tests do not prove that everything is correct; they check important behaviour with repeatable inputs.</p>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">test_native.py: compares the mode timing, voltage correction and pressure estimate with independent reference data from the earlier version; checks the model structure, deformation reset and contact consistency.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">test_backend.py: uses a virtual serial port to check the command bytes, received packets, stop and the background heartbeat time-out.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">test_controller.py: runs the Qt controller against a simulated Mega through the handshake, run acknowledgement, stop, missing status and missing acknowledgement.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">test_widgets.py: parameter locking, invalid input, an empty tube selection and status parsing.</li></ul>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">original_reference.json</span> holds reference data exported from the earlier algorithm, so the tests do not need Node.js.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Exercise: in sample, temporarily change P's <span style=" font-family:'monospace';">&lt;</span> to <span style=" font-family:'monospace';">&lt;=</span>, run the tests and watch the cycle-boundary case fail, then change it back. Boundary conditions usually find more problems than a random normal input.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Passing tests do not mean that the real pressure has been calibrated or that every USB device has been checked. Graphics, hardware and calibration each have their own scope of verification; see Verification.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">15. Packaging</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">PyInstaller collects the Python runtime, the imported libraries and resources such as the model, and produces a <span style=" font-family:'monospace';">.app</span>. Whoever receives it does not need to install Python.</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python -m pip install -r requirements-build.txt</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'monospace';">.venv/bin/python build_macos.py</span></pre>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">The simplest way is to double-click <span style=" font-family:'monospace';">Build App.command</span>, which runs both steps. After changing the source, build again. The app is created next to Source; the script runs the new program once as a self-check and finally prints APP_PATH. Intermediate files go to a temporary system folder so that iCloud or OneDrive does not have to sync them. A macOS app must be built on a Mac; an app built on an Apple-silicon Mac runs on Apple-silicon Macs, and likewise for Intel.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">An app built on your own Mac opens with a double-click. An unsigned <span style=" font-family:'monospace';">.app</span> or <span style=" font-family:'monospace';">.command</span> downloaded from the internet or received from someone else triggers &quot;cannot verify the developer&quot;: close the message and click &quot;Open Anyway&quot; at the bottom of System Settings → Privacy &amp; Security. Distributing without this warning requires signing and notarisation with an Apple Developer account.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">16. Finally, build a small feature of your own</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Suggested order:</p>
+<ol style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Change the window title and a colour, and check that the program runs.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Add a &quot;Current mode&quot; button that shows an explanation in a QMessageBox.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Add a reset-time button to the offline chart exercise.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Add a function that exports only the chart data to CSV, without any hardware action.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Write a test for the new CSV function that checks the column names, the time unit and the tube order.</li></ol>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Change one feature at a time: save, run, observe, note. When an error appears, read the last line of the exception first, then find the matching line in the source. Do not change the model, the serial link and the interface at once, or you will not know which layer broke.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Once you can explain a button, a protocol command, a status message and an animation update on your own, you understand the most important structure of this program. The 3D maths and packaging can follow layer by layer.</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">17. Review questions with hints</span></h2>
+<ol style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">After <span style=" font-family:'monospace';">valve1 = Valve('Tube 1')</span>, which is the object variable and which is the name attribute? — valve1 refers to the object; self.name holds the string.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Why is there no bracket in <span style=" font-family:'monospace';">connect(self.increase)</span>? — You pass a callback to be run when the button is clicked.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Does <span style=" font-family:'monospace';">resize(1440, 1000)</span> limit the maximum window size? — No, it only sets the normal size.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Does the reference amplitude change the Mega's PWM? — No, it only scales the illustration.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Why do the target PWM and the raw PWM differ? — Because of the voltage-correction mapping.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Is the 35 kPa shown for PWM 77 a sensor reading? — No, it is estimated from the target PWM through the table.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Can sample control a real valve? — No, it only returns numbers.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Why are the UI and the serial link on separate threads? — To avoid blocking the event loop and to give the port a single owner.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Does a successful write prove the firmware is running? — No; look for OK,RUN and the STATE messages that follow.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Why do the model and the chart never drift apart? — They share one MotionTrace.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">What opens a <span style=" font-family:'monospace';">.md</span> file? — PyCharm, VS Code or any text editor; the <span style=" font-family:'monospace';">.html</span> file of the same name opens in a browser with formatting.</li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Does &quot;pure Python&quot; mean no C++ underneath? — No; Qt and NumPy are compiled underneath, but changing the application only needs Python.</li></ol>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">18. Official documentation</span></h2>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Python tutorial: <a href="https://docs.python.org/3/tutorial/"><span style=" color:#0000ff;">https://docs.python.org/3/tutorial/</span></a></li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Python venv: <a href="https://docs.python.org/3/library/venv.html"><span style=" color:#0000ff;">https://docs.python.org/3/library/venv.html</span></a></li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Qt for Python: <a href="https://doc.qt.io/qtforpython-6/"><span style=" color:#0000ff;">https://doc.qt.io/qtforpython-6/</span></a></li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">QOpenGLWidget: <a href="https://doc.qt.io/qt-6/qopenglwidget.html"><span style=" color:#0000ff;">https://doc.qt.io/qt-6/qopenglwidget.html</span></a></li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">NumPy for beginners: <a href="https://numpy.org/doc/stable/user/absolute_beginners.html"><span style=" color:#0000ff;">https://numpy.org/doc/stable/user/absolute_beginners.html</span></a></li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">pyserial: <a href="https://pyserial.readthedocs.io/en/latest/shortintro.html"><span style=" color:#0000ff;">https://pyserial.readthedocs.io/en/latest/shortintro.html</span></a></li>
+<li style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">PyInstaller: <a href="https://pyinstaller.org/en/stable/"><span style=" color:#0000ff;">https://pyinstaller.org/en/stable/</span></a></li></ul>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">Appendix: why native_gl.py exists</span></h2>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Qt's Python bindings raised type errors at run time for some OpenGL array arguments. In this version Qt still manages the QOpenGLWidget, but the standard-library ctypes module converts the lighting values and matrices into contiguous c_float arrays and the vertex and index addresses into c_void_p, then passes them to the system's OpenGL. This avoids relying on the bindings to turn Python lists into C pointers.</p>
+<p style=" margin-top:8px; margin-bottom:8px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">This is an advanced technique called a foreign function interface (FFI). No package was added, and nothing was rewritten in JavaScript or C++. While learning, you can treat NativeGL simply as the drawing interface and read this module after you understand the window, the parameters and the controller. The hardware control logic, the firmware and the calibration are unchanged.</p></body></html>
