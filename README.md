@@ -29,7 +29,7 @@ Packaged applications are attached to the [Releases](../../releases) page rather
 **Packaged application.** Download the macOS archive from Releases and extract it. The application is not signed with an Apple developer certificate, so macOS blocks the first launch with "Apple could not verify … is free of malware". Select **Done** (not Move to Bin), open **System Settings → Privacy & Security** and select **Open Anyway**. Each newly downloaded or extracted copy needs this once. To avoid it, remove the quarantine attribute before extracting:
 
 ```bash
-xattr -d com.apple.quarantine Phantom-Gallbladder-Control-v1.0-macOS.zip
+xattr -d com.apple.quarantine Phantom-Gallbladder-Control-v1.0-MacOS.zip
 ```
 
 or from an extracted folder:
