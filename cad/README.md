@@ -5,7 +5,7 @@ SolidWorks parts, assemblies and drawing files for the phantom, its tooling and 
 | Folder | Contents | Drawing file |
 |---|---|---|
 | `C.1 Assembled actuator/` | Straight McKibben actuator: tube, braided sleeve, end cap, barbed connector and assembly | `McKibben drawings.SLDDRW` |
-| `C.2 Tube mould/` | Core rod (`bar`), bottom and top plates (`tubeA`, `tubeB`) and mould assembly (`装配体1`) | `Tube mould - A4.SLDDRW` |
+| `C.2 Tube mould/` | Core rod (`bar`), lower and upper plates (`tubeA`, `tubeB`) and mould assembly (`装配体1`) | `Tube mould - A4.SLDDRW` |
 | `C.3 Gallbladder core/` | Water-soluble inner core, the two mould halves, M3 fasteners and mould assembly; STL files of the core and mould halves for printing | `GB mould - A4.SLDDRW` |
 | `C.4 Assembly fixture/` | Upper seat and lower base (revision R5) | `R5.SLDDRW` |
 | `C.5 Ring connectors/` | Gallbladder body (S00), the four ring actuators R1–R4 with their connectors, tubes and braids, and the full phantom assembly | `GB system - A4.SLDDRW` |

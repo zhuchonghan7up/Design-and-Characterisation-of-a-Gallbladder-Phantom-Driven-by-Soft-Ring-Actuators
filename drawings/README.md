@@ -11,8 +11,8 @@ All dimensions are in millimetres. The drawings give major dimensions only. Repr
 | | 3 of 3 | Barbed connector | not shown |
 | `C.2 Tube mould.pdf` | 1 of 4 | Tube mould assembly | not shown |
 | | 2 of 4 | Core rod | C.2 Tube mould, stepped core rod |
-| | 3 of 4 | Bottom plate | C.2 Tube mould, lower plate |
-| | 4 of 4 | Top plate | C.2 Tube mould, upper plate |
+| | 3 of 4 | Lower plate | C.2 Tube mould, lower plate |
+| | 4 of 4 | Upper plate | C.2 Tube mould, upper plate |
 | `C.3 Gallbladder core.pdf` | 1 of 4 | GB mould assembly | not shown |
 | | 2 of 4 | GB inner core | C.3 Gallbladder core and locating stem |
 | | 3 of 4 | GB mould, A half | not shown |
