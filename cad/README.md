@@ -16,5 +16,5 @@ Notes:
 - Keep each folder together and open the assemblies and drawings from inside it. File names are those referenced by the assemblies and drawings; renaming a file breaks those references.
 - The tube mould assembly references standard M8 bolts, nuts and washers from the SolidWorks Toolbox (GB/T 5783, GB/T 6174, GB/T 95). They are not included, so the assembly opens with those components missing. The bolts are M8 × 35 mm (Section 3.5.2).
 - `REF_` parts in `Test stand/` are fastener envelopes drawn without threads, for reference only.
-- `Test stand/` holds its own copies of the phantom parts because its ring actuator and phantom assemblies were repositioned for the stand. The part files are identical to those in `C.5 Ring connectors/`.
+- `Test stand/` holds its own copies of the phantom parts because its ring actuator and phantom assembly files differ from those in `C.5 Ring connectors/`. The part files are identical to those in `C.5 Ring connectors/`.
 - The files were saved in SolidWorks 2026 and cannot be opened in earlier versions. STL exports of the gallbladder body and the four ring actuators are in `../models/stl/`.
