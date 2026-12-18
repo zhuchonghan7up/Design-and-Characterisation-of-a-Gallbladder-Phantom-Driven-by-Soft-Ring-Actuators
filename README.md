@@ -11,7 +11,8 @@ The desktop application drives the four rings through an Arduino Mega 2560, show
 | `Source-macOS/` | Python source of the control application (V1.0) for macOS, with launch and build scripts, tests and user documentation |
 | `Source-Windows/` | Python source of the control application (V1.0) for Windows, with launch and build scripts, tests and user documentation |
 | `Source-*/firmware/PumpControlMega/` | Firmware for the Arduino Mega 2560 (identical in both folders) |
-| `drawings/` | Engineering drawings reproduced in Appendix C of the thesis, one PDF per Appendix C section |
+| `drawings/` | Engineering drawings: one PDF per Appendix C section of the thesis, and the test stand |
+| `cad/` | SolidWorks parts, assemblies and drawing files for the phantom, tooling and test stand (SolidWorks 2026) |
 | `models/stl/` | STL exports of the phantom body and the four ring actuators |
 
 The two source folders share the same firmware, serial protocol, controller, motion modes, sensor processing and data recording. They differ in the platform-specific start-up code: the Windows version selects a 3D renderer automatically and falls back to software rendering or no 3D view, and the macOS version includes a fix for Qt plug-ins hidden by the macOS file system. Each folder was tested on its own platform.

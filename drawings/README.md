@@ -1,6 +1,6 @@
 # Engineering drawings
 
-The five PDF files are the complete drawing sets reproduced in Appendix C of the thesis. Each file is named after its Appendix C section. Appendix C shows twelve of the nineteen sheets; the sheet numbers in its captions refer to the sheets of these files.
+The five files C.1 to C.5 are the complete drawing sets reproduced in Appendix C of the thesis. Each file is named after its Appendix C section. Appendix C shows twelve of the nineteen sheets; the sheet numbers in its captions refer to the sheets of these files.
 
 All dimensions are in millimetres. The drawings give major dimensions only. Reproducing the freeform surfaces requires the corresponding CAD models.
 
@@ -26,4 +26,14 @@ All dimensions are in millimetres. The drawings give major dimensions only. Repr
 | | 4 of 5 | R3 connector | C.5 Ring connector R3 |
 | | 5 of 5 | R4 connector | C.5 Ring connector R4 |
 
-STL exports of the gallbladder body and the four ring actuators are in `../models/stl/`.
+## Test stand
+
+`Test stand.pdf` shows the stand in Figure 5.1 of the thesis. It is not reproduced in Appendix C.
+
+| Sheet | Title on the drawing |
+|---|---|
+| 1 of 3 | GB stand assembly |
+| 2 of 3 | GB mounting and tubing |
+| 3 of 3 | GB measurement system |
+
+The SolidWorks source files of all drawings are in `../cad/`. STL exports of the gallbladder body and the four ring actuators are in `../models/stl/`.
