@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-party Components</title>
+<style>
+body{max-width:1000px;margin:40px auto;padding:0 28px 70px;color:#24312f;background:#fafbf9;font:16px/1.85 "Segoe UI","Microsoft YaHei",Arial,sans-serif}
+h1{font-size:32px;line-height:1.2;margin:28px 0}h2{font-size:25px;line-height:1.35;margin-top:40px;border-bottom:1px solid #d7dfdb;padding-bottom:8px}h3{font-size:20px;line-height:1.4;margin-top:28px}
+table{width:100%;border-collapse:collapse;background:white;margin:18px 0}td,th{border:1px solid #d9e1de;padding:8px;vertical-align:top;overflow-wrap:anywhere}
+pre{padding:16px;background:#edf1ef;border-radius:6px;overflow-x:auto;line-height:1.5}code{font-family:Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+a{color:#356975}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}nav a{text-underline-offset:.2em}hr{border:0;border-top:1px solid #d7dfdb;margin:30px 0}
+@media(max-width:640px){body{margin:20px auto;padding:0 14px 35px}h1{font-size:27px}h2{font-size:22px}th,td{padding:5px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Documentation"><a href="README.html">Start</a> <a href="User_Guide.html">User guide</a> <a href="Learning_Guide.html">Learning guide</a> <a href="Release_Notes.html">Release notes</a> <a href="Verification.html">Verification</a> <a href="THIRD_PARTY_NOTICES.html">Licenses</a></nav>
+<main>
+<h1 id="third-party-components">Third-party components</h1>
+<p>The application source is distributed under the accompanying LICENSE. User-supplied CAD/GLB assets retain their original ownership; no third-party ownership claim is made for them.</p>
+<ul>
+<li>PySide6-Essentials and Shiboken6 6.12.0: Qt for Python; LGPLv3/GPLv3/commercial licensing as provided by The Qt Company. The bundled runtime uses dynamically loaded libraries. Original license notices are included in <code>licenses/</code> and the installed distributions.</li>
+<li>Qt libraries: original Qt license notices are retained. See the <a href="https://www.qt.io/licensing/">Qt licensing information</a> and <a href="https://code.qt.io/cgit/pyside/pyside-setup.git/">Qt for Python source</a>. Use the source project and an appropriate compatible Qt installation to rebuild with replacement libraries.</li>
+<li>NumPy 2.5.5 in the built Windows app: BSD license and bundled numerical-library notices. See <code>licenses/numpy/</code>.</li>
+<li>pyserial 3.5: BSD license. See <code>licenses/pyserial/</code>.</li>
+<li>PyInstaller 6.20.0 is a build tool. Bootloader distribution exception and package licenses are included under <code>licenses/pyinstaller/</code>.</li>
+</ul>
+<p>There is no Three.js, Qt WebEngine, QWebChannel, JavaScript, or Node.js runtime in this native application. Markdown and HTML files are documentation only. Arduino firmware remains the original C++ source supplied with the earlier application.</p>
+<p>The Windows build is unsigned. Windows SmartScreen may show a prompt on first launch. Replacing bundled DLLs requires rebuilding with <code>build_windows.py</code>.</p>
+<h2 id="section">第三方组件</h2>
+<p>应用源码的授权见随附 <code>LICENSE</code>。用户提供的 CAD 和 GLB 文件保留原有所有权。Windows 包包含 PySide6 Essentials、Shiboken6、Qt 动态库、NumPy 和 pyserial，打包工具为 PyInstaller。许可证及相关声明见上述链接及 <code>licenses/</code> 目录。</p>
+
+</main>
+</body>
+</html>

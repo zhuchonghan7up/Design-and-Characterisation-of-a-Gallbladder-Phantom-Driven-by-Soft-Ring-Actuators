@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Python on Windows</title>
+<style>
+body{max-width:1000px;margin:40px auto;padding:0 28px 70px;color:#24312f;background:#fafbf9;font:16px/1.85 "Segoe UI","Microsoft YaHei",Arial,sans-serif}
+h1{font-size:32px;line-height:1.2;margin:28px 0}h2{font-size:25px;line-height:1.35;margin-top:40px;border-bottom:1px solid #d7dfdb;padding-bottom:8px}h3{font-size:20px;line-height:1.4;margin-top:28px}
+table{width:100%;border-collapse:collapse;background:white;margin:18px 0}td,th{border:1px solid #d9e1de;padding:8px;vertical-align:top;overflow-wrap:anywhere}
+pre{padding:16px;background:#edf1ef;border-radius:6px;overflow-x:auto;line-height:1.5}code{font-family:Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+a{color:#356975}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}nav a{text-underline-offset:.2em}hr{border:0;border-top:1px solid #d7dfdb;margin:30px 0}
+@media(max-width:640px){body{margin:20px auto;padding:0 14px 35px}h1{font-size:27px}h2{font-size:22px}th,td{padding:5px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Documentation"><a href="README.html">Start</a> <a href="User_Guide.html">User guide</a> <a href="Learning_Guide.html">Learning guide</a> <a href="Release_Notes.html">Release notes</a> <a href="Verification.html">Verification</a> <a href="THIRD_PARTY_NOTICES.html">Licenses</a></nav>
+<main>
+<h1 id="learning-python-from-this-program-on-windows">Learning Python from This Program on Windows</h1>
+<p>This guide is for readers with a background in mechanics, electronics or lab work who are new to software engineering. The goal is not to memorise the code but to be able to answer two questions: how does a parameter get from an input field to a valve, and how does a valve's state become a number, a colour and an animation on the screen?</p>
+<p>The PC side of this version is written in Python with Qt, NumPy, OpenGL and a serial protocol. The hardware firmware uses Arduino C++, and the 3D model is a GLB data file. <a href="#chinese-learning-roadmap">中文学习路线</a> outlines the exercises for Chinese readers.</p>
+<h2 id="setting-up">0. Setting up</h2>
+<h3 id="app-source-code-and-interpreter">0.1 App, source code and interpreter</h3>
+<ul>
+<li><code>Phantom Gallbladder Control.exe</code>: the packaged Windows app. Keep it beside <code>_internal</code> and double-click to open it.</li>
+<li><code>Source</code>: the source code you can change. Learn from this copy.</li>
+<li><code>main.py</code>: the entry point of the source code.</li>
+<li>Python interpreter: the program that runs <code>.py</code> files.</li>
+<li><code>.venv</code>: the project's virtual environment, which keeps its dependencies separate.</li>
+<li><code>requirements.txt</code>: the list of third-party packages to install; it does not start anything.</li>
+</ul>
+<p>The EXE contains the source from its build. Run the source directly while learning so you can see each edit when you start the program again.</p>
+<h3 id="opening-powershell-in-the-folder">0.2 Opening PowerShell in the folder</h3>
+<p>Double-click <strong>Launch Python.cmd</strong> from the Source folder for automatic setup. To practise running the commands yourself, open the Source folder in File Explorer, type <code>powershell</code> in the address bar and press Enter. You can also use <code>Set-Location &quot;C:\path with spaces\Source&quot;</code> in an existing PowerShell window.</p>
+<p>Run <code>Get-Location</code> to check the current folder and <code>Get-ChildItem</code> to list the files. You should see <code>main.py</code>, <code>window.py</code> and <code>requirements.txt</code>.</p>
+<p>Then run, one line at a time:</p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+</code></pre>
+<p>The first line creates the environment and is needed only once. The second installs the dependencies and needs internet the first time. The third is what you use every time you run the program. Because it names the environment's interpreter directly, you do not need to run activate first.</p>
+<p><code>-m</code> tells Python to run a module, for example pip. <code>pip install</code> installs third-party libraries, and <code>-r</code> reads the list from a file.</p>
+<h3 id="opening-the-project-in-pycharm">0.3 Opening the project in PyCharm</h3>
+<ol>
+<li>Use File → Open to open the whole Source folder (the one containing main.py).</li>
+<li>Search the settings for Python Interpreter.</li>
+<li>Add an existing local interpreter and choose <code>.venv\Scripts\python.exe</code> inside Source.</li>
+<li>Open main.py and press Run. The first time, you can right-click main.py and choose Run.</li>
+<li>Select the same <code>.venv\Scripts\python.exe</code> interpreter for debugging.</li>
+</ol>
+<p>If the dependencies were installed into a different Python, the editor may show red underlines or the program may fail with ModuleNotFoundError. To check, type this in PyCharm's Python Console:</p>
+<pre><code class="language-python">import sys
+print(sys.executable)
+</code></pre>
+<p>The output should point to this project's <code>.venv</code>. Which interpreter runs the code matters more than whether Python is installed on the computer.</p>
+<h3 id="suggested-pace">0.4 Suggested pace</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Suggested time</th>
+<th>Goal</th>
+<th>Evidence of completion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1–2 sessions of 30–60 min</td>
+<td>Variables, lists, dictionaries, functions, classes</td>
+<td>You can explain Valve and self, and change a title and a colour</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2–3 sessions</td>
+<td>Qt widgets, layouts, signals, the event loop</td>
+<td>You can build a small window whose button changes a PWM number</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2–3 sessions</td>
+<td>Parameters, validation, protocol</td>
+<td>You can work out the four tubes' PWM at a given moment</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2–3 sessions</td>
+<td>Serial link, threads, acknowledgements, time-outs</td>
+<td>You can draw the flow from pressing Start to receiving STATE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>As far as you like</td>
+<td>Arrays, coordinates, meshes, deformation, rendering</td>
+<td>You can adjust the animation scale and know it is not real pressure</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1–2 sessions</td>
+<td>Tests, packaging, explaining the design</td>
+<td>You run the tests, build the app and give a 5-minute overview</td>
+</tr>
+</tbody>
+</table>
+<p>The times are a guide, not a deadline. 3D graphics is a field of its own; you can use it and change its parameters before learning the maths.</p>
+<h2 id="a-map-of-the-source-code">1. A map of the source code</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+<th>Reading order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>Creates the application, theme and window; starts the event loop</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>theme.py</code></td>
+<td>Colours, fonts, Qt palette</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>window.py</code></td>
+<td>Buttons, input fields, layout, UI events</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>protocol.py</code></td>
+<td>Default parameters, validation, building serial commands</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>motion.py</code></td>
+<td>Mode timing, voltage correction, pressure estimate, motion response</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>storage.py</code></td>
+<td>Saving parameters and label positions</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>controller.py</code></td>
+<td>Connection state, firmware handshake, acknowledgements, time-outs</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>serial_backend.py</code></td>
+<td>Serial reading and writing on a background thread</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>chart.py</code></td>
+<td>Drawing the curves with QPainter</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>model_data.py</code></td>
+<td>Reading the GLB, assembly transforms, deformation fields</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>viewer.py</code></td>
+<td>3D drawing, camera, labels, picking</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>build_windows.py</code></td>
+<td>Packaging the source and dependencies into a portable Windows app</td>
+<td>Last</td>
+</tr>
+</tbody>
+</table>
+<p><code>tests/</code> holds the automated tests; <code>lessons/</code> holds stand-alone exercises that never drive the hardware; <code>assets/</code> holds the model, icons and mappings; <code>firmware/</code> holds the Mega firmware. Do not start by reading viewer.py line by line; begin with main.py and the exercises.</p>
+<h2 id="basic-vocabulary">2. Basic vocabulary</h2>
+<h3 id="variables-lists-and-dictionaries">2.1 Variables, lists and dictionaries</h3>
+<pre><code class="language-python">pwm = 80
+values = [80, 1000, 2000, 0, 500, 1000, 1500]
+names = {'P': 'Peristaltic', 'S': 'Tonic'}
+</code></pre>
+<p>A variable binds a name to an object. A list stores values in order, so <code>values[0]</code> is the PWM and <code>values[1]</code> is the run duration. Indices start at 0.</p>
+<p>A dictionary looks values up by key: <code>names['P']</code> gives <code>Peristaltic</code>. A dictionary is not a function; <code>DEFAULTS</code>, <code>FIELDS</code> and <code>NAMES</code> are data. Functions read this data, create the input fields and set their text, and that is what forms the UI.</p>
+<pre><code class="language-python">copy = list(values)
+copy[0] = 90
+</code></pre>
+<p>Changing the copy does not change the original <code>values</code>. The program copies parameters in the same way when a run starts, so that numbers you are still typing cannot silently change a run in progress.</p>
+<h3 id="functions-and-return-values">2.2 Functions and return values</h3>
+<pre><code class="language-python">def voltage(pwm):
+    return pwm * 5 / 255
+
+result = voltage(80)
+</code></pre>
+<p><code>def</code> defines a function, <code>pwm</code> is its parameter, 80 is the argument, and <code>return</code> hands the result back to the caller. <code>print</code> displays text; it is not the same as return.</p>
+<h3 id="classes-objects-and-self">2.3 Classes, objects and self</h3>
+<p>Run:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe lessons\01_valve_class.py
+</code></pre>
+<p>The <code>Valve</code> class describes what data an object of that kind holds and what it can do. <code>valve1 = Valve('Tube 1')</code> creates an instance. <code>__init__</code> initialises that instance: <code>self.name</code> becomes Tube 1 and <code>self.pwm</code> becomes 0.</p>
+<p><code>valve1</code> is not the string Tube 1; it is a variable referring to the Valve object. Tube 1 is the object's name attribute.</p>
+<p><code>valve1.set_pwm(80)</code> calls a method, and Python passes valve1 in as self automatically. It is equivalent to <code>Valve.set_pwm(valve1, 80)</code>. self has not disappeared; you just do not write it.</p>
+<p>Each instance has its own pwm attribute, so changing valve1 does not change valve2. The exercise only changes values in memory; it does not drive a valve.</p>
+<h3 id="inheritance-and-existing-libraries">2.4 Inheritance and existing libraries</h3>
+<pre><code class="language-python">from PySide6.QtWidgets import QApplication, QMainWindow
+class MainWindow(QMainWindow):
+    ...
+</code></pre>
+<p>PySide6 is a package, QtWidgets is a module inside it, and QApplication and QMainWindow are classes the library already provides. MainWindow is a class defined in this project; it inherits the window behaviour of QMainWindow and adds its own interface.</p>
+<p>A module can contain classes, functions and constants; not every module needs a class. &quot;Library&quot; is a loose word, so not every Python file fits neatly into library → module → class.</p>
+<h3 id="main-and-the-entry-check">2.5 main and the entry check</h3>
+<pre><code class="language-python">if __name__ == '__main__':
+    sys.exit(main())
+</code></pre>
+<p>When a file is run directly, <code>__name__</code> is <code>'__main__'</code>, so main is called. When the file is imported by another file, main does not run. This pattern is common but not required in every file; protocol.py is a module that others import, so it does not open a window itself.</p>
+<h2 id="a-first-window-events-and-buttons">3. A first window: events and buttons</h2>
+<p>Run <code>lessons/02_first_window.py</code>. Ignore the hundreds of layout lines in the main program for now and look only at this small window.</p>
+<pre><code class="language-python">app = QApplication(sys.argv)
+window = PracticeWindow()
+window.show()
+app.exec()
+</code></pre>
+<p>QApplication manages the application and its event loop. show asks for the window to be displayed. exec enters the loop and waits for events: mouse, keyboard, timers, repainting. The program does not run one block of control logic from top to bottom; it runs a function whenever an event arrives.</p>
+<pre><code class="language-python">button.clicked.connect(self.increase)
+</code></pre>
+<p>clicked is a signal and increase is the function connected to it, often called a slot. You pass the function itself, not <code>self.increase()</code>; with the brackets the function would run immediately, which is usually not what you want.</p>
+<p><code>self.readout.setText(...)</code> changes the text shown. To make the number change, first change the variable and then update the display; a widget does not notice changes to ordinary Python variables by itself.</p>
+<p><strong>Exercise 2A:</strong> change the step from 10 to 5. Two clicks should then show 10.</p>
+<p><strong>Exercise 2B:</strong> add a Stop button connected to a new method that sets self.pwm to 0 and updates the readout.</p>
+<p><strong>Exercise 2C:</strong> change the window title to your name. resize(400, 250) sets the normal window size, not a maximum; setMinimumSize sets the minimum; showMaximized shows the window maximised.</p>
+<h2 id="changing-the-main-window-text-colour-layout">4. Changing the main window: text, colour, layout</h2>
+<h3 id="finding-the-code">4.1 Finding the code</h3>
+<p>In PyCharm on Windows, press <strong>Ctrl+Shift+F</strong> or choose <strong>Edit → Find → Find in Files</strong>. Search the project for a string that appears in the window, such as <code>Motion protocol</code> or <code>Connect Mega</code>. With a function name, use Find Usages or Go to Declaration. Ctrl-click usually jumps to its definition.</p>
+<p>Do not search only main.py: the interface lives in window.py. Keeping the main file short is a deliberate separation of responsibilities.</p>
+<h3 id="changing-text">4.2 Changing text</h3>
+<p>In window.py, search for:</p>
+<pre><code class="language-python">self.setWindowTitle('Phantom Gallbladder Control v1.0')
+</code></pre>
+<p>Change the text in quotes and run main.py again; the title bar should change. The large heading inside the window is a different label call in build_ui, not the same text.</p>
+<p>NAMES sets the mode names, FIELDS the input labels and DESCRIPTIONS the explanatory text. They are ordinary Python dictionaries. Do not change the protocol keys P/S/G/N unless you also understand the firmware protocol.</p>
+<h3 id="changing-colours">4.3 Changing colours</h3>
+<p><code>BG</code>, <code>INK</code>, <code>MUTED</code> and <code>ACCENT</code> in theme.py are hexadecimal RGB colours. In <code>#737ba4</code>, red is 0x73, green 0x7b and blue 0xa4. QColor reads this string directly.</p>
+<p>ACCENT changes the highlight colour of the main button. The first string in COLORS changes Tube 1's text, label and model highlight; CHART_COLORS controls the four curves separately.</p>
+<p>A Qt palette assigns roles such as text colour, background and button colour to the widgets. This version has no CSS file and no QSS style strings; it uses the Python QPalette, QFont and QPainter APIs.</p>
+<h3 id="layouts">4.4 Layouts</h3>
+<ul>
+<li>QVBoxLayout: stacks items vertically.</li>
+<li>QHBoxLayout: arranges items horizontally.</li>
+<li>QGridLayout: arranges items in rows and columns.</li>
+<li>QScrollArea: lets the content scroll when it does not fit.</li>
+</ul>
+<p>In <code>columns.addLayout(left, 10)</code> and <code>columns.addLayout(right, 11)</code>, the numbers are stretch factors: they share out spare space in proportion. They are not pixels.</p>
+<p><code>setContentsMargins(30, 24, 30, 20)</code> sets the left, top, right and bottom margins; <code>setSpacing(18)</code> sets the gap between items. Let the layouts manage sizes rather than giving every widget fixed screen coordinates.</p>
+<p><strong>Exercise 4A:</strong> change the size-25 heading to 22 and confirm that the heading inside the window changes.</p>
+<p><strong>Exercise 4B:</strong> change the column ratio from 10:11 to 1:1.</p>
+<p><strong>Exercise 4C:</strong> give Stop all a clearer name while keeping it connected to <code>self.controller.stop</code>. A button's text and the method it calls are two separate things.</p>
+<h2 id="how-parameters-become-a-command">5. How parameters become a command</h2>
+<p>Run:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe lessons\03_protocol_and_pressure.py
+</code></pre>
+<p>In protocol.py, DEFAULTS holds the starting list for each mode, validate checks it, and run_command combines valid values into a string.</p>
+<p>For example, the P defaults give:</p>
+<pre><code class="language-text">RUN P 77 1000 2000 0 500 1000 1500 15
+</code></pre>
+<p>The final 15 is the voltage-correction channel bitmask: binary 1111 means all four tubes. 1 = 0001 means the first tube only; 0 = 0000 means none. The first parameter of N is also a channel mask, but it means &quot;which tubes take part&quot;; do not confuse it with the correction mask at the end.</p>
+<p>The data flow is:</p>
+<pre><code class="language-text">QSpinBox input
+  → set_value updates settings
+  → Start is pressed
+  → validated_values / validate checks the values
+  → run_command builds the string
+  → Controller.run
+  → SerialBackend worker thread sends it
+  → the Mega firmware parses it and drives the pins
+</code></pre>
+<p>Why validate? An input field can limit a single number, but it cannot by itself enforce a rule across fields such as &quot;On time shorter than Cycle&quot;. validate collects the protocol rules in one place, and it can be tested without opening the window.</p>
+<p><strong>Exercise 5A:</strong> in the offline exercise only, change the P cycle to 3000 and look at the printed result.</p>
+<p><strong>Exercise 5B:</strong> set on to 4000 with cycle still 2000 and call run_command; you should get a ValueError. The exception tells you the parameters break a rule.</p>
+<p><strong>Exercise 5C:</strong> what is binary 0101 in decimal, and which tubes does it select? Answer: 5, Tube 1 and Tube 3.</p>
+<h2 id="computed-timing-versus-the-real-hardware">6. Computed timing versus the real hardware</h2>
+<p>motion.sample is a pure function: the same input always gives the same output, and it neither touches the hardware nor depends on the window.</p>
+<p>The core test for P mode is:</p>
+<pre><code class="language-python">(t + cycle - start) % cycle &lt; on_time
+</code></pre>
+<p><code>%</code> is the remainder (modulo); it wraps time back to the start of the cycle. Adding cycle makes an on-period carried over from the previous cycle come out correctly. With the defaults at elapsed = 0, Tube 4 gives <code>(0 + 2000 - 1500) % 2000 = 500</code>, and 500 &lt; 1000, so it is on.</p>
+<p>During a real hardware run, the software does not use the local sample to pretend to know the Mega's output. The Controller parses the STATE messages it receives, takes the target PWM, the actual output PWM and the elapsed time, and displays them. That way a watchdog stop or any firmware state change shows up in the window.</p>
+<p>Example STATE message:</p>
+<pre><code class="language-text">STATE,P,0,80,0,0,80,108,0,0,108,50,15
+</code></pre>
+<p>In order: marker, mode, phase, the four target PWMs, the four actual output PWMs, elapsed milliseconds and correction mask. A target of 80 and an output of 108 can coexist because voltage correction changes the value actually sent to the driver.</p>
+<p>The PWM shown on each card is the target PWM; hover over it to see the actual output. The pressure is also looked up from the target. To base it on something else you would need a new calibration, not just a different array index.</p>
+<h2 id="timers-motion-response-and-the-chart">7. Timers, motion response and the chart</h2>
+<p>Run <code>lessons/04_timer_and_motion.py</code>. This exercise shows only the chart, without the serial link or the 3D model.</p>
+<p>QTimer emits a timeout signal at a set interval; 50 ms is about 20 times per second. A timer is not a real-time hardware clock: drawing and system scheduling can stretch the interval, so the program measures real elapsed time with <code>time.monotonic()</code>.</p>
+<p>monotonic is a clock that only moves forward and is unaffected by changes to the system date. Keep the units consistent: Python gives seconds here and the protocol uses milliseconds, so multiply by 1000.</p>
+<p>The main window updates the animation about every 33 ms. Hardware data arrives with each status message from the firmware.</p>
+<p>MotionTrace does not treat a PWM step as an instant full contraction. It uses:</p>
+<pre><code class="language-text">next = desired + (current - desired) × exp(-ln(20) × dt / settle95)
+</code></pre>
+<p>When dt = settle95, one twentieth of the difference remains, so about 95% of the change is complete. settle95 defaults to 1500 ms for inflation and 2000 ms for release. desired = target PWM / 120, limited to 0–1.</p>
+<p><strong>Exercise 7A:</strong> in motion.py, change inflate95_ms from 1500 to 3000; the curve should approach the target more slowly. This changes only the illustration, not how fast the rings really inflate.</p>
+<p><strong>Exercise 7B:</strong> in the offline chart exercise, change mode P to S and DEFAULTS['P'] to DEFAULTS['S']; the four curves should coincide.</p>
+<p>In chart.py, QPainter is the pen. The x coordinate maps time onto the horizontal axis and the y coordinate maps the 0–1 motion level onto the screen height. Screen y grows downwards, hence <code>bottom - level * height</code>.</p>
+<p>The model and the chart read the same trace, so they are not two animations each guessing the timing. When hardware data stops, the trace extrapolates for at most 250 ms and then holds its level, so no motion is drawn without data.</p>
+<h2 id="why-communication-runs-on-a-thread">8. Why communication runs on a thread</h2>
+<p>The UI (main) thread handles clicks, drawing and the event loop. Reading the serial port may have to wait for the device. If a button handler read the port in an endless while loop, the window would freeze.</p>
+<p>serial_backend.py uses the standard threading module to create a worker thread and a queue.Queue to receive requests from the window. Only this thread opens, reads, writes and closes the port, which avoids conflicts.</p>
+<p>The Controller's <code>packet</code> is a Qt Signal. When the worker thread calls emit, a QueuedConnection schedules the handler on the main thread, so on_packet can safely update the state and notify the window.</p>
+<p>Flow:</p>
+<pre><code class="language-text">Main thread:   button → Controller → request queue
+Worker thread: take request → serial write/read → emit packet
+Main thread:   on_packet → on_line → state signal → accept_state → update display
+</code></pre>
+<p>Three different stages must be kept apart:</p>
+<ol>
+<li>The user presses Start: an intention.</li>
+<li>The serial write succeeds: the bytes have been handed to the serial system.</li>
+<li>OK,RUN arrives: the firmware has explicitly confirmed the command.</li>
+</ol>
+<p>The pending attribute records that a confirmation is awaited; Start is disabled meanwhile, but Stop always works. On a time-out the program requests a stop and disconnects; an unconfirmed connection is never treated as a normal run.</p>
+<p><strong>Exercise 8A:</strong> set a breakpoint in Controller.run and inspect mode, values and mask. Use the automated tests or the offline exercises; no device is needed.</p>
+<p><strong>Exercise 8B:</strong> read test_controller.py and find the line in which the simulated Mega answers PING with its version. See how the test covers the communication flow without hardware.</p>
+<h2 id="debugging-and-finding-errors">9. Debugging and finding errors</h2>
+<ul>
+<li>Breakpoint: pauses the program at a line.</li>
+<li>Step over: runs the current line, usually without entering functions.</li>
+<li>Step into: enters the function being called.</li>
+<li>Variables: shows local variables and the attributes of self.</li>
+<li>Traceback: the chain of calls behind an exception. Read the exception type and message at the end, then look upwards for your own line of code.</li>
+</ul>
+<p>Start by debugging lessons/03_protocol_and_pressure.py: stop at the sample call and look at elapsed and targets. This is easier than pausing the GUI and the serial thread together.</p>
+<p>When debugging with real hardware, pausing the UI for long stops the KEEPALIVE messages and triggers the communication time-out. This is intended. Do not switch off the firmware watchdog for debugging; debug the pure functions first.</p>
+<p>Common errors: NameError means a name was not found; ModuleNotFoundError means a missing dependency or the wrong interpreter; TypeError means an argument of the wrong type; ValueError means the type is fine but the value is not allowed; IndentationError means the indentation structure is wrong.</p>
+<h2 id="how-the-3d-model-gets-into-the-program">10. How the 3D model gets into the program</h2>
+<p>Run <code>lessons/05_inspect_model.py</code>. Expected output: 169 parts, 475,668 triangles, and 40 parts per tube.</p>
+<p>GLB is a binary glTF container. It holds a JSON description and binary data. The JSON tells the program which data are positions, normals and triangle indices, and which assembly node each part belongs to.</p>
+<ul>
+<li>Vertex: a point in 3D.</li>
+<li>Triangle: three vertex indices.</li>
+<li>Normal: a direction that affects the lighting.</li>
+<li>Mesh: the surface data of one part.</li>
+<li>Node: an assembly node, which can carry a transform and child nodes.</li>
+<li>Transform: a change of coordinates, such as a translation, rotation or scaling.</li>
+</ul>
+<p>Assembly in model_data.py reads the GLB and creates a Part object for each part. node_matrix accumulates the assembly transforms, so the parts are not all placed at the origin. tube-mapping.json assigns NAUO3–NAUO6 to the four tubes.</p>
+<p>The model is not drawn point by point in Python, and STEP is not re-imported or solved at run time. The GLB was produced earlier from the CAD model; this program only reads it. The reader supports only the uncompressed indexed triangle meshes this model uses; it is not a general GLB loader.</p>
+<p>NumPy performs operations on whole arrays. A part's vertices form an N×3 array, one vertex per row. Multiplying the whole batch by a matrix is much better suited to real-time updates than a Python for-loop over every point.</p>
+<h2 id="how-the-motion-is-produced">11. How the motion is produced</h2>
+<p>Assembly.prepare_deformation computes five displacement fields for each part in advance: one for the whole body (Tonic) and one local field per tube. Each frame then adds them with five weights:</p>
+<pre><code class="language-text">current vertex = original vertex + Σ(current motion weight × matching displacement field)
+</code></pre>
+<p>This is close to morphing (blend shapes). It does not call ANSYS and does not solve a finite-element model each frame.</p>
+<p>The local weights fall off with distance from the tube centre through a smooth Gaussian, so nothing bends abruptly. Every part uses the same spatial rule: vertices at the same position get the same displacement, which keeps the connectors in contact with the tubes.</p>
+<p><code>deform(mode, levels, reference)</code> takes the current mode, the four motion levels and a reference amplitude (fixed at 30 in this version). P uses twice the visual gain, S three times and G/N once, all multiplied by 0.70, following the earlier version's illustrative scaling.</p>
+<p><strong>Exercise 11A:</strong> find <code>.70</code> in the amplitude and change it to <code>.50</code>. The model deforms less, but the curves do not change. This shows that the motion response and the visual magnification are separate layers.</p>
+<p><strong>Exercise 11B:</strong> by reading the code only, explain why two touching parts at the same coordinates do not separate, as they could if one part were scaled on its own.</p>
+<p>QOpenGLWidget in viewer.py provides the native drawing area. Python passes vertices, normals and indices to Qt's OpenGL functions and the graphics card rasterises the triangles. Lighting, projection and the camera are not drawn by Python; the code configures the drawing system underneath.</p>
+<p>This version uses the OpenGL 2.1 fixed-function pipeline, which draws without GLSL shaders. The separation between rendering and protocol, controller and motion allows the renderer to be replaced independently.</p>
+<h2 id="the-maths-behind-the-interaction-can-wait">12. The maths behind the interaction (can wait)</h2>
+<p>Rotation: mouseMoveEvent reads the mouse movement and updates yaw and pitch. Zoom: wheelEvent changes zoom. Pan: dragging with the right button changes pan. Each change requests a redraw.</p>
+<p>Projection: a 3D point is multiplied by the view matrix, then by the perspective matrix, divided by the homogeneous coordinate w, and finally mapped to window pixels. The pressure labels need this chain so that their leader lines stay attached to the moving tubes.</p>
+<p>Picking: the 2D mouse position is unprojected into a 3D ray, the ray is intersected with the triangles, and the nearest hit part is selected. This is more accurate than choosing the part whose centre is nearest to the mouse.</p>
+<p>The normals are the original mesh normals and are used for illustrative shading; they are not recomputed after deformation. This is one of the visual approximations; it does not affect the control protocol.</p>
+<h2 id="what-an-api-is">13. What an API is</h2>
+<p>API stands for Application Programming Interface. It need not be a web API, and it need not need a key.</p>
+<p>Examples in this program:</p>
+<ul>
+<li><code>QPushButton.setText()</code> is an API provided by Qt.</li>
+<li><code>Controller.run(mode, values, mask)</code> is a Python method interface defined here.</li>
+<li><code>SerialBackend.submit(...)</code> is the entry point for requests between threads.</li>
+<li><code>RUN ...</code> and <code>STATE,...</code> form the serial protocol agreed between the PC and the firmware.</li>
+</ul>
+<p>An earlier hybrid version needed QWebChannel so that JavaScript could call Python. In this version both sides are Python objects that call methods and emit Qt signals directly, so that bridge is gone. No HTTP server, account or API key is involved.</p>
+<h2 id="understanding-the-automated-tests">14. Understanding the automated tests</h2>
+<p>Run:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+</code></pre>
+<p>Tests do not prove that everything is correct; they check important behaviour with repeatable inputs.</p>
+<ul>
+<li>test_native.py: compares the mode timing, voltage correction and pressure estimate with independent reference data from the earlier version; checks the model structure, deformation reset and contact consistency.</li>
+<li>test_backend.py: uses a virtual serial port to check the command bytes, received packets, stop and the background heartbeat time-out.</li>
+<li>test_controller.py: runs the Qt controller against a simulated Mega through the handshake, run acknowledgement, stop, missing status and missing acknowledgement.</li>
+<li>test_widgets.py: parameter locking, invalid input, an empty tube selection and status parsing.</li>
+</ul>
+<p><code>original_reference.json</code> holds reference data exported from the earlier algorithm, so the tests do not need Node.js.</p>
+<p>Exercise: in sample, temporarily change P's <code>&lt;</code> to <code>&lt;=</code>, run the tests and watch the cycle-boundary case fail, then change it back. Boundary conditions usually find more problems than a random normal input.</p>
+<p>Passing tests do not mean that the real pressure has been calibrated or that every USB device has been checked. Graphics, hardware and calibration each have their own scope of verification; see Verification.</p>
+<h2 id="packaging">15. Packaging</h2>
+<p>PyInstaller collects the Python runtime, imported libraries and resources into a portable folder. Recipients open <strong>Phantom Gallbladder Control.exe</strong> next to the bundled <code>_internal</code> folder.</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe build_windows.py
+</code></pre>
+<p>Run both commands from <code>Source</code> on Windows. The default destination is <code>Source\dist\Phantom Gallbladder Control\</code>. Rebuild after editing the source if you want the portable executable to include your changes. See <a href="README.html">the build instructions</a> for the output option and testing commands.</p>
+<h2 id="finally-build-a-small-feature-of-your-own">16. Finally, build a small feature of your own</h2>
+<p>Suggested order:</p>
+<ol>
+<li>Change the window title and a colour, and check that the program runs.</li>
+<li>Add a &quot;Current mode&quot; button that shows an explanation in a QMessageBox.</li>
+<li>Add a reset-time button to the offline chart exercise.</li>
+<li>Add a function that exports only the chart data to CSV, without any hardware action.</li>
+<li>Write a test for the new CSV function that checks the column names, the time unit and the tube order.</li>
+</ol>
+<p>Change one feature at a time: save, run, observe, note. When an error appears, read the last line of the exception first, then find the matching line in the source. Do not change the model, the serial link and the interface at once, or you will not know which layer broke.</p>
+<p>Once you can explain a button, a protocol command, a status message and an animation update on your own, you understand the most important structure of this program. The 3D maths and packaging can follow layer by layer.</p>
+<h2 id="review-questions-with-hints">17. Review questions with hints</h2>
+<ol>
+<li>After <code>valve1 = Valve('Tube 1')</code>, which is the object variable and which is the name attribute? — valve1 refers to the object; self.name holds the string.</li>
+<li>Why is there no bracket in <code>connect(self.increase)</code>? — You pass a callback to be run when the button is clicked.</li>
+<li>Does <code>resize(1440, 1000)</code> limit the maximum window size? — No, it only sets the normal size.</li>
+<li>Does the reference amplitude change the Mega's PWM? — No, it only scales the illustration.</li>
+<li>Why do the target PWM and the raw PWM differ? — Because of the voltage-correction mapping.</li>
+<li>Is the 35 kPa shown for PWM 77 a sensor reading? — No, it is estimated from the target PWM through the table.</li>
+<li>Can sample control a real valve? — No, it only returns numbers.</li>
+<li>Why are the UI and the serial link on separate threads? — To avoid blocking the event loop and to give the port a single owner.</li>
+<li>Does a successful write prove the firmware is running? — No; look for OK,RUN and the STATE messages that follow.</li>
+<li>Why do the model and the chart never drift apart? — They share one MotionTrace.</li>
+<li>What opens a <code>.md</code> file? — PyCharm, VS Code or any text editor; the <code>.html</code> file of the same name opens in a browser with formatting.</li>
+<li>Does &quot;pure Python&quot; mean no C++ underneath? — No; Qt and NumPy are compiled underneath, but changing the application only needs Python.</li>
+</ol>
+<h2 id="official-documentation">18. Official documentation</h2>
+<ul>
+<li>Python tutorial: <a href="https://docs.python.org/3/tutorial/">https://docs.python.org/3/tutorial/</a></li>
+<li>Python venv: <a href="https://docs.python.org/3/library/venv.html">https://docs.python.org/3/library/venv.html</a></li>
+<li>Qt for Python: <a href="https://doc.qt.io/qtforpython-6/">https://doc.qt.io/qtforpython-6/</a></li>
+<li>QOpenGLWidget: <a href="https://doc.qt.io/qt-6/qopenglwidget.html">https://doc.qt.io/qt-6/qopenglwidget.html</a></li>
+<li>NumPy for beginners: <a href="https://numpy.org/doc/stable/user/absolute_beginners.html">https://numpy.org/doc/stable/user/absolute_beginners.html</a></li>
+<li>pyserial: <a href="https://pyserial.readthedocs.io/en/latest/shortintro.html">https://pyserial.readthedocs.io/en/latest/shortintro.html</a></li>
+<li>PyInstaller: <a href="https://pyinstaller.org/en/stable/">https://pyinstaller.org/en/stable/</a></li>
+</ul>
+<h2 id="appendix-why-native_gl.py-exists">Appendix: why native_gl.py exists</h2>
+<p>Qt's Python bindings raised type errors at run time for some OpenGL array arguments. In this version Qt still manages the QOpenGLWidget, but the standard-library ctypes module converts the lighting values and matrices into contiguous c_float arrays and the vertex and index addresses into c_void_p, then passes them to the system's OpenGL. This avoids relying on the bindings to turn Python lists into C pointers.</p>
+<p>This is an advanced technique called a foreign function interface (FFI). No package was added, and nothing was rewritten in JavaScript or C++. While learning, you can treat NativeGL simply as the drawing interface and read this module after you understand the window, the parameters and the controller. The hardware control logic, the firmware and the calibration are unchanged.</p>
+<p><a id="chinese-learning-roadmap"></a></p>
+<h2 id="section">中文学习路线</h2>
+<ol>
+<li><p><strong>准备环境</strong>。在 Windows 上安装 64 位 Python，推荐 3.13，随后在 <code>Source</code> 双击 <strong>Launch Python.cmd</strong>。在 PyCharm 或 VS Code 中打开整个 <code>Source</code>，解释器选择 <code>.venv\Scripts\python.exe</code>。改动源码后，从源码启动才能立即看到变化。</p>
+</li>
+<li><p><strong>从小练习开始</strong>。打开 PowerShell，依次用虚拟环境的解释器运行下列文件。练习可以离线完成，无需连接 Mega。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lessons\01_valve_class.py</code></td>
+<td>从阀对象理解变量、函数、类、实例和 <code>self</code></td>
+</tr>
+<tr>
+<td><code>lessons\02_first_window.py</code></td>
+<td>修改标题和按钮步进，观察 Qt 信号与事件循环</td>
+</tr>
+<tr>
+<td><code>lessons\03_protocol_and_pressure.py</code></td>
+<td>验证模式参数，查看生成的串口命令和 PWM 压力估算</td>
+</tr>
+<tr>
+<td><code>lessons\04_timer_and_motion.py</code></td>
+<td>调整计时、动态曲线与平滑响应</td>
+</tr>
+<tr>
+<td><code>lessons\05_inspect_model.py</code></td>
+<td>检查 GLB 网格、部件编号和各环的映射关系</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>追踪一次输入</strong>。先阅读 <code>main.py</code> 与 <code>window.py</code>。从按钮回调进入 <code>controller.py</code>，再查看 <code>protocol.py</code> 如何检查参数，以及 <code>serial_backend.py</code> 如何用后台线程访问串口。收到 <code>OK,RUN</code> 后才有固件确认，<code>STATE</code> 回传驱动状态。</p>
+</li>
+<li><p><strong>追踪一次显示更新</strong>。阅读 <code>motion.py</code> 和 <code>chart.py</code>，观察时间序列如何同时更新曲线和模型。继续阅读 <code>model_data.py</code>、<code>viewer.py</code> 和 <code>native_gl.py</code>，区分几何、变形权重、投影和绘制。模型形变是对目标 PWM 的示意，实验出口压力来自另一个传感器通道。</p>
+</li>
+<li><p><strong>单独验证改动</strong>。先改标题、颜色或离线练习，运行相应测试。通过第 14 节的命令运行全部测试，虚拟串口可以模拟应答、停止或超时。需要分享修改版时，再按第 15 节构建 EXE 并将 <code>_internal</code> 一同分发。</p>
+</li>
+</ol>
+
+</main>
+</body>
+</html>

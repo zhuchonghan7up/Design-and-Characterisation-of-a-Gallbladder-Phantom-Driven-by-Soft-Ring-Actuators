@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Release Notes</title>
+<style>
+body{max-width:1000px;margin:40px auto;padding:0 28px 70px;color:#24312f;background:#fafbf9;font:16px/1.85 "Segoe UI","Microsoft YaHei",Arial,sans-serif}
+h1{font-size:32px;line-height:1.2;margin:28px 0}h2{font-size:25px;line-height:1.35;margin-top:40px;border-bottom:1px solid #d7dfdb;padding-bottom:8px}h3{font-size:20px;line-height:1.4;margin-top:28px}
+table{width:100%;border-collapse:collapse;background:white;margin:18px 0}td,th{border:1px solid #d9e1de;padding:8px;vertical-align:top;overflow-wrap:anywhere}
+pre{padding:16px;background:#edf1ef;border-radius:6px;overflow-x:auto;line-height:1.5}code{font-family:Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+a{color:#356975}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}nav a{text-underline-offset:.2em}hr{border:0;border-top:1px solid #d7dfdb;margin:30px 0}
+@media(max-width:640px){body{margin:20px auto;padding:0 14px 35px}h1{font-size:27px}h2{font-size:22px}th,td{padding:5px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Documentation"><a href="README.html">Start</a> <a href="User_Guide.html">User guide</a> <a href="Learning_Guide.html">Learning guide</a> <a href="Release_Notes.html">Release notes</a> <a href="Verification.html">Verification</a> <a href="THIRD_PARTY_NOTICES.html">Licenses</a></nav>
+<main>
+<h1 id="phantom-gallbladder-control-v1.0-windows-release-notes">Phantom Gallbladder Control v1.0 — Windows Release Notes</h1>
+<p>Progressive and Individual now have separate Hold checkboxes. Upload the updated PumpControlMega.ino once for both modes to report the holding phase. Individual also supports continuous output on older firmware using zero exhaust time. A successful Tare clears the sensor history and resets elapsed time. Active CSV recording continues in a new file.</p>
+<h2 id="windows-portable-package">Windows portable package</h2>
+<ul>
+<li>Extract the entire ZIP and open <strong>Phantom Gallbladder Control.exe</strong> beside <code>_internal</code>. The package includes the required runtime and libraries.</li>
+<li><strong>Check Install.cmd</strong> runs the installation self-check without an Arduino. <strong>Start without 3D.cmd</strong> opens the control interface and sensor tools with the 3D viewer disabled. The executable also accepts <code>--software-3d</code> for graphics compatibility.</li>
+<li><strong>PWM Console.cmd</strong> starts the bench calibration console. Close the GUI and Serial Monitor first to free the Arduino COM port.</li>
+<li>The <code>Source</code> folder includes the Python source, Arduino sketch, desktop documentation and learning exercises. <strong>Launch Python.cmd</strong> starts the source workflow. <a href="README.html">Source and build instructions</a> explain its Python dependencies and the rebuild process.</li>
+<li><code>STL_Export</code> contains the static mesh exports and a preview. The app renders its packaged GLB model.</li>
+</ul>
+<h2 id="changes-in-v1.0">Changes in v1.0</h2>
+<ul>
+<li>Every target-PWM field has a &quot;≈ kPa&quot; field next to it. Enter a pressure and the software sets the nearest whole PWM from the calibration table (PWM 77 corresponds to about 35 kPa); changing the PWM updates the pressure shown. Needs voltage correction on.</li>
+<li>The interface and command validation accept target PWM values up to 120 (about 71 kPa), matching the calibrated firmware limit. Restore Default sets the target or ramp maximum to 77 (about 35 kPa) in every mode.</li>
+<li>The window title and the <code>software_version</code> CSV column identify the application release as v1.0.</li>
+<li>Tonic can run at a fixed level: set the Starting target PWM equal to the Maximum target PWM (the PWM increment may then be 0). All four tubes switch on for the step duration and off for the off interval, and repeat until Stop or the target volume; each on/off pair counts as a cycle. <strong>The firmware in <code>firmware/PumpControlMega/</code> was updated for this and must be uploaded to the Mega again</strong>; the updated firmware also handles Progressive and Individual holds.</li>
+<li>The sensor window is now called &quot;Weight / Volume &amp; Pressure&quot; and has its own Start / Apply and Stop all buttons.</li>
+<li>Messages that asked for a specific &quot;v1.x.x firmware&quot; now say &quot;V1 firmware&quot;, meaning the firmware in this package's firmware folder.</li>
+</ul>
+<h2 id="run-configuration-in-the-csv">Run configuration in the CSV</h2>
+<p>Start CSV recording and Export CSV add the complete configuration of the actual run to every row; the existing sensor, calibration and cycle-count columns are kept. The Mega reports the configuration after it accepts a command, and it is matched to the sensor data by <code>run_id</code>, not taken from whatever the window shows at export time. Each run keeps its own configuration, also after a mode change or a new Start.</p>
+<p>The firmware in <code>Source/firmware/PumpControlMega/PumpControlMega.ino</code> must be uploaded for <code>firmware_confirmed</code> configurations. Data recorded with older firmware cannot be filled in afterwards; their <code>config_status</code> is <code>unavailable</code> and the parameters are empty. Before uploading, stop the outputs and quit the control software; in the Arduino IDE choose the Mega 2560 and its port; close the Serial Monitor before connecting again.</p>
+<p>Main columns (the <code>config_</code> prefix means the settings of this run, not the instantaneous output):</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config_status</code></td>
+<td><code>firmware_confirmed</code> = confirmed by the firmware; <code>unavailable</code> = no matching configuration</td>
+</tr>
+<tr>
+<td><code>config_mode_name</code></td>
+<td>Peristaltic, Tonic, Progressive sequential inflation or Individual</td>
+</tr>
+<tr>
+<td><code>config_command</code></td>
+<td>The complete start command, for exact checking</td>
+</tr>
+<tr>
+<td><code>config_target_pwm</code></td>
+<td>P target; Tonic / Progressive maximum (not the instantaneous PWM during a ramp)</td>
+</tr>
+<tr>
+<td><code>config_initial_pwm</code> / <code>config_lower_pwm</code> / <code>config_pwm_step</code></td>
+<td>Starting value, lower limit, step</td>
+</tr>
+<tr>
+<td><code>config_step_duration_ms</code></td>
+<td>Tonic hold per step</td>
+</tr>
+<tr>
+<td><code>config_on_ms</code> / <code>config_cycle_ms</code></td>
+<td>Peristaltic on time and cycle</td>
+</tr>
+<tr>
+<td><code>config_tube1_start_ms</code> … <code>config_tube4_start_ms</code></td>
+<td>Peristaltic start offset of each tube</td>
+</tr>
+<tr>
+<td><code>config_off_interval_ms</code></td>
+<td>Tonic off interval</td>
+</tr>
+<tr>
+<td><code>config_channel_interval_ms</code> / <code>config_peak_hold_ms</code> / <code>config_recovery_ms</code></td>
+<td>Progressive channel interval, extra hold at the peak, recovery after release</td>
+</tr>
+<tr>
+<td><code>config_tube_selection_mask</code></td>
+<td>Individual tubes taking part: 1/2/4/8 = Tube 1/2/3/4, added together</td>
+</tr>
+<tr>
+<td><code>config_compensation_mask</code></td>
+<td>Voltage-correction channels: 15 = all four, 0 = off</td>
+</tr>
+<tr>
+<td><code>config_hold_max</code> / <code>config_hold_cycle</code></td>
+<td>Hold at maximum / hold after one cycle: 1 = on, 0 = off</td>
+</tr>
+<tr>
+<td><code>config_ramp_enabled</code></td>
+<td>Ramped inflation on or off</td>
+</tr>
+<tr>
+<td><code>config_ramp_initial_pwm</code> / <code>config_ramp_pwm_step</code> / <code>config_ramp_step_ms</code></td>
+<td>Ramp start, step and step time</td>
+</tr>
+<tr>
+<td><code>config_auto_stop_enabled</code> / <code>config_auto_stop_target_g</code></td>
+<td>Automatic stop at this Start, and the target mass actually sent to the Mega (a mass threshold, not a pressure threshold; volume and mass are converted with <code>density_g_ml</code>)</td>
+</tr>
+<tr>
+<td><code>config_tube1_target_pwm</code>, <code>config_tube1_on_ms</code>, <code>config_tube1_off_ms</code>, …</td>
+<td>Individual settings of each tube, including unselected tubes; see the selection mask for the tubes that ran</td>
+</tr>
+<tr>
+<td><code>connection_id</code></td>
+<td>Identifies the serial connection; with <code>run_id</code> it separates the runs</td>
+</tr>
+<tr>
+<td><code>software_version</code> / <code>serial_baudrate</code></td>
+<td>Software version and baud rate</td>
+</tr>
+</tbody>
+</table>
+<p>Parameters that do not apply, or are switched off, are left empty; on/off columns keep 0 or 1. Settings of other modes are not written. The calibration columns (<code>density_g_ml</code>, <code>counts_per_g</code>, <code>adc_reference_v</code>, <code>pressure_zero_v</code>, <code>pressure_full_scale_v</code> and so on) still record the calibration in force for each sample.</p>
+<p>Suggested use: start CSV recording, then press Start; after Stop, wait for the last data, then stop recording. Every Start / Apply opens a new <code>run_id</code>. You can record each experiment in its own CSV, or split one file into runs by <code>connection_id</code> and <code>run_id</code>.</p>
+<h2 id="section">简体中文</h2>
+<ul>
+<li><strong>Windows 便携发布</strong>：完整解压后双击 <strong>Phantom Gallbladder Control.exe</strong>。<code>_internal</code> 应与 EXE 同目录。<strong>Check Install.cmd</strong> 可在不连接 Mega 时检查本机程序。<strong>Start without 3D.cmd</strong> 可关闭 3D 视图后启动。</li>
+<li><strong>PWM 控制台</strong>：关闭占用 Arduino COM 口的其它程序后，双击 <strong>PWM Console.cmd</strong>。从源码运行则在 <code>Source</code> 目录双击 <strong>Launch Python.cmd</strong>，首次需下载依赖。</li>
+<li><strong>驱动与参数更新</strong>：目标 PWM 上限为 120，默认目标或最高 PWM 为 77。电压校正开启后，可在 <strong>≈ kPa</strong> 框按标定值输入压力。同步固定循环、渐进保持和独立保持的状态反馈需上传随附固件。</li>
+<li><strong>去皮和记录</strong>：去皮成功后重置时间与历史曲线。录制中去皮会关闭旧文件并创建新文件继续写入。每次 <strong>开始 / 应用</strong> 产生一个新的 <code>run_id</code>。</li>
+<li><strong>CSV 运行配置</strong>：新版固件确认的配置标为 <code>firmware_confirmed</code>。无法匹配时标为 <code>unavailable</code>，对应字段留空。用 <code>connection_id</code> 和 <code>run_id</code> 一起区分不同运行。上表列出字段名称。具体步骤见 <a href="User_Guide.html#simplified-chinese">中文操作指南</a>。</li>
+</ul>
+
+</main>
+</body>
+</html>

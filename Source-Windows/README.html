@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phantom Gallbladder Control for Windows</title>
+<style>
+body{max-width:1000px;margin:40px auto;padding:0 28px 70px;color:#24312f;background:#fafbf9;font:16px/1.85 "Segoe UI","Microsoft YaHei",Arial,sans-serif}
+h1{font-size:32px;line-height:1.2;margin:28px 0}h2{font-size:25px;line-height:1.35;margin-top:40px;border-bottom:1px solid #d7dfdb;padding-bottom:8px}h3{font-size:20px;line-height:1.4;margin-top:28px}
+table{width:100%;border-collapse:collapse;background:white;margin:18px 0}td,th{border:1px solid #d9e1de;padding:8px;vertical-align:top;overflow-wrap:anywhere}
+pre{padding:16px;background:#edf1ef;border-radius:6px;overflow-x:auto;line-height:1.5}code{font-family:Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+a{color:#356975}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}nav a{text-underline-offset:.2em}hr{border:0;border-top:1px solid #d7dfdb;margin:30px 0}
+@media(max-width:640px){body{margin:20px auto;padding:0 14px 35px}h1{font-size:27px}h2{font-size:22px}th,td{padding:5px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Documentation"><a href="README.html">Start</a> <a href="User_Guide.html">User guide</a> <a href="Learning_Guide.html">Learning guide</a> <a href="Release_Notes.html">Release notes</a> <a href="Verification.html">Verification</a> <a href="THIRD_PARTY_NOTICES.html">Licenses</a></nav>
+<main>
+<h1 id="phantom-gallbladder-control-v1.0-for-windows">Phantom Gallbladder Control v1.0 for Windows</h1>
+<p>Desktop control software for the soft-ring-actuated gallbladder phantom. It drives the four ring actuators through an Arduino Mega 2560, shows the phantom as an animated 3D model, and records the collected volume and outlet pressure.</p>
+<p>V1.0 is the thesis release. It adds Progressive and Individual hold options. A successful Tare starts a new recording session from zero seconds. It adds a &quot;≈ kPa&quot; field next to every target-PWM field: enter a pressure and the software sets the nearest PWM from the calibration table, and changing the PWM updates the pressure shown (voltage correction must be on). The target PWM limit is 120 (about 71 kPa). All modes default to PWM 77 (about 35 kPa).</p>
+<h2 id="getting-started">Getting started</h2>
+<ol>
+<li><strong>Portable app.</strong> Extract the whole ZIP and double-click <strong>Phantom Gallbladder Control.exe</strong> beside the <code>Source</code> and <code>_internal</code> folders. Keep the files together. The app can open without Python or an Arduino connected.</li>
+<li><strong>Run from source.</strong> Use <a href="https://www.python.org/downloads/windows/">64-bit Python for Windows</a>, version 3.11 or newer. Python 3.13 x64 is the tested build environment. Double-click <strong>Launch Python.cmd</strong> in <code>Source</code>. The first run creates a virtual environment and downloads its dependencies. Or open PowerShell in <code>Source</code> and run:</li>
+</ol>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+</code></pre>
+<p>To inspect a local build without hardware, open <strong>Check Install.cmd</strong> from the portable app's folder. <strong>Start without 3D.cmd</strong> opens the control and sensor interface without the viewer. For graphics compatibility, the app also accepts <code>--software-3d</code>.</p>
+<p>The Arduino Mega appears as a port such as <code>COM3</code>. If the port is missing, check the USB data cable and Windows Device Manager. <strong>PWM Console.cmd</strong> opens the bench calibration console. Close the GUI and the Arduino serial monitor first so the console can use the port.</p>
+<h2 id="documents">Documents</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="User_Guide.html">User_Guide.html</a></td>
+<td>Buttons, modes, parameters, sensors and troubleshooting</td>
+</tr>
+<tr>
+<td><a href="Learning_Guide.html">Learning_Guide.html</a></td>
+<td>Learning Python from this program, step by step</td>
+</tr>
+<tr>
+<td><a href="Release_Notes.html">Release_Notes.html</a></td>
+<td>Windows package changes and CSV columns</td>
+</tr>
+<tr>
+<td><a href="Verification.html">Verification.html</a></td>
+<td>Verification notes</td>
+</tr>
+<tr>
+<td><a href="THIRD_PARTY_NOTICES.html">THIRD_PARTY_NOTICES.html</a></td>
+<td>Bundled components and license notices</td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>.html</code> file is generated from the <code>.md</code> file of the same name; either can be read.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li>Four modes: Peristaltic (P), Tonic (S), Progressive (G) and Individual (N), with parameter editing, locking and Restore Default.</li>
+<li>9600 baud / 8N1 serial link with firmware handshake, run acknowledgement, stop, disconnect handling and a watchdog on both sides.</li>
+<li>The phantom's 3D assembly from the original GLB model: rotate, zoom, pan, standard views, axis gizmo and part selection.</li>
+<li>Per-tube highlighting, smooth illustrative deformation, draggable pressure labels that are remembered, and a synchronised timeline.</li>
+<li>Voltage correction and the PWM → pressure estimate table.</li>
+<li>Weight, collected volume and outlet pressure in one window, CSV recording, tare, calibration and automatic stop at a target volume.</li>
+<li>English and Simplified Chinese interface (selector at the top right).</li>
+</ul>
+<h2 id="hardware">Hardware</h2>
+<p>The firmware is in <code>firmware/PumpControlMega/</code>. Upload the updated firmware once for fixed Tonic levels and the new Progressive and Individual hold options. Pins: Tube 1–4 → D5, D6, D7, D8; HX711 CLK = D22, DAT = D24; outlet pressure transducer = A0; 9600 baud.</p>
+<p>The firmware is Arduino C++, not Python; &quot;pure Python&quot; refers to the PC application. PySide6 and NumPy are built on compiled libraries, but changing the application only requires Python.</p>
+<p>The model motion is illustrative. The pressure shown on the tube cards is estimated from the target PWM through a lookup table; it is not a sensor reading and not an ANSYS result. The measured outlet pressure is shown in the sensor window.</p>
+<h2 id="tests-and-building">Tests and building</h2>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe build_windows.py
+</code></pre>
+<p>The default output is <code>Source\dist\Phantom Gallbladder Control\</code>. Keep the executable and <code>_internal</code> together. To choose a different destination, run <code>build_windows.py --help</code> with the same Python interpreter and see the <code>--output</code> option.</p>
+<p>For tests in a shell without a desktop session, set <code>$env:QT_QPA_PLATFORM = &quot;offscreen&quot;</code> in PowerShell. Offscreen widget tests cover control flow and require a separate desktop check for 3D rendering. The AVR integer-width test looks for its compiler under <code>%LOCALAPPDATA%\Arduino15</code> when the Arduino IDE toolchain is installed.</p>
+<p>The serial tests use an in-memory virtual port (<code>tests/virtual_serial.py</code>). Source files and the documentation use UTF-8.</p>
+<h2 id="section">简体中文</h2>
+<ul>
+<li><strong>直接运行</strong>：完整解压 ZIP，双击 <strong>Phantom Gallbladder Control.exe</strong>。保持 <code>_internal</code> 与 EXE 同目录。初次检查可双击 <strong>Check Install.cmd</strong>，无需连接硬件。3D 显示异常时可使用 <strong>Start without 3D.cmd</strong>。</li>
+<li><strong>连接设备</strong>：Arduino Mega 通常显示为 <code>COM3</code> 等端口，在 Windows 设备管理器查看。上传 <code>firmware/PumpControlMega/</code> 目录中的固件后，关闭 Arduino IDE 串口监视器，再连接控制程序。</li>
+<li><strong>从源码运行</strong>：安装 64 位 Python，推荐 3.13。在 <code>Source</code> 中双击 <strong>Launch Python.cmd</strong>。首次会联网安装依赖。此后可在本地直接运行和修改源码。</li>
+<li><strong>测试与构建</strong>：先按上面的 PowerShell 命令安装构建依赖，再运行 <code>build_windows.py</code>。默认构建结果在 <code>Source\dist\Phantom Gallbladder Control\</code>。调试时先从源码运行，若要分发修改版，需重新构建。</li>
+<li><strong>操作说明</strong>：<a href="User_Guide.html#simplified-chinese">中文操作指南</a> 介绍连接、四种模式、标定、去皮、CSV 和 PWM 控制台。</li>
+</ul>
+
+</main>
+</body>
+</html>

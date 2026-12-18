@@ -1,0 +1,33 @@
+{
+  "order": "bottom (fundus) to top (neck), as confirmed by the user",
+  "channels": [
+    {
+      "tube": 1,
+      "pin": 5,
+      "group": "NAUO3",
+      "cadPartPrefix": "1.2",
+      "color": "#60679b"
+    },
+    {
+      "tube": 2,
+      "pin": 6,
+      "group": "NAUO4",
+      "cadPartPrefix": "1.3",
+      "color": "#ae8c61"
+    },
+    {
+      "tube": 3,
+      "pin": 7,
+      "group": "NAUO5",
+      "cadPartPrefix": "1.4",
+      "color": "#698c91"
+    },
+    {
+      "tube": 4,
+      "pin": 8,
+      "group": "NAUO6",
+      "cadPartPrefix": "1.5",
+      "color": "#a17b96"
+    }
+  ]
+}

@@ -8,25 +8,62 @@ The desktop application drives the four rings through an Arduino Mega 2560, show
 
 | Folder | Contents |
 |---|---|
-| `Source/` | Python source of the control application (V1.0), Arduino firmware, tests and user documentation |
-| `Source/firmware/PumpControlMega/` | Firmware for the Arduino Mega 2560 |
+| `Source-macOS/` | Python source of the control application (V1.0) for macOS, with launch and build scripts, tests and user documentation |
+| `Source-Windows/` | Python source of the control application (V1.0) for Windows, with launch and build scripts, tests and user documentation |
+| `Source-*/firmware/PumpControlMega/` | Firmware for the Arduino Mega 2560 (identical in both folders) |
 | `models/stl/` | STL exports of the phantom body and the four ring actuators |
 
-The Windows launch scripts, the engineering drawings and the selected test records will be added before the thesis release.
+The two source folders share the same firmware, serial protocol, controller, motion modes, sensor processing and data recording. They differ in the platform-specific start-up code: the Windows version selects a 3D renderer automatically and falls back to software rendering or no 3D view, and the macOS version includes a fix for Qt plug-ins hidden by the macOS file system. Each folder was tested on its own platform.
+
+The engineering drawings and the selected test records will be added before the thesis release.
 
 Packaged applications are attached to the [Releases](../../releases) page rather than stored in the repository.
 
 ## Requirements
 
 - Arduino Mega 2560 Rev3, wired as described in the thesis (Appendix A)
-- Python 3.11–3.14 from [python.org](https://www.python.org/downloads/) (only to run from source)
+- Python 3.11 or later from [python.org](https://www.python.org/downloads/), only to run from source (tested: Python 3.13 x64 on Windows)
 - Python packages, installed automatically: PySide6-Essentials 6.12.0, pyserial 3.5, NumPy 2.3 or later
 - Arduino IDE 2 to upload the firmware
-- Desktop OpenGL 2.1 for the 3D view
+- Desktop OpenGL 2.1 for the 3D view (Windows can also use software rendering)
+
+## Windows
+
+**Packaged application.** Download `Phantom-Gallbladder-Control-v1.0-Windows-x64.zip` from Releases and extract the whole archive; do not start the program from inside the zip file. Double-click **Phantom Gallbladder Control.exe**. Keep the executable, `_internal`, `Source` and the other files in the same folder. The packaged application includes its own Python runtime.
+
+The application is not signed. If Windows SmartScreen shows "Windows protected your PC", select **More info** and then **Run anyway**. Some antivirus programs flag unsigned applications built with PyInstaller; if the program is quarantined, restore it or run it from source.
+
+The extracted folder also contains:
+
+| File | Purpose |
+|---|---|
+| `Check Install.cmd` | Checks the program files, 3D rendering and offline controls without opening any hardware |
+| `Software 3D.cmd` | Starts the program with software 3D rendering, for graphics drivers that fail |
+| `Start without 3D.cmd` | Starts the control and sensor interface without the 3D view |
+| `PWM Console.cmd` | Opens the bench calibration console (close the main program and the Arduino Serial Monitor first) |
+
+The Arduino Mega appears as a port such as `COM3`. If no port appears, check the USB data cable and Windows Device Manager.
+
+**Run from source.** Install 64-bit Python from python.org and tick "Add python.exe to PATH". Double-click `Source-Windows/Launch Python.cmd`. The first run creates a virtual environment, installs the packages and runs the installation check. The equivalent PowerShell commands, from the `Source-Windows` folder, are:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+**Build the executable.**
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe build_windows.py
+```
+
+The output is `Source-Windows\dist\Phantom Gallbladder Control\`. The scripts in `Source-Windows/launchers/` are the `.cmd` files placed beside the executable in the packaged archive.
 
 ## macOS
 
-**Packaged application.** Download the macOS archive from Releases and extract it. The application is not signed with an Apple developer certificate, so macOS blocks the first launch with "Apple could not verify … is free of malware". Select **Done** (not Move to Bin), open **System Settings → Privacy & Security** and select **Open Anyway**. Each newly downloaded or extracted copy needs this once. To avoid it, remove the quarantine attribute before extracting:
+**Packaged application.** Download `Phantom-Gallbladder-Control-v1.0-MacOS.zip` from Releases and extract it. The application is not signed with an Apple developer certificate, so macOS blocks the first launch with "Apple could not verify … is free of malware". Select **Done** (not Move to Bin), open **System Settings → Privacy & Security** and select **Open Anyway**. Each newly downloaded or extracted copy needs this once. To avoid it, remove the quarantine attribute before extracting:
 
 ```bash
 xattr -d com.apple.quarantine Phantom-Gallbladder-Control-v1.0-MacOS.zip
@@ -40,7 +77,7 @@ xattr -dr com.apple.quarantine <extracted folder>
 
 The packaged application was built on Apple silicon. On an Intel Mac, run from source or build the app on that Mac.
 
-**Run from source.** Double-click `Source/Launch Python.command`. The first run creates a virtual environment and installs the packages. The equivalent Terminal commands, from the `Source` folder, are:
+**Run from source.** Double-click `Source-macOS/Launch Python.command`. The first run creates a virtual environment and installs the packages. The equivalent Terminal commands, from the `Source-macOS` folder, are:
 
 ```bash
 python3 -m venv .venv
@@ -50,16 +87,12 @@ python3 -m venv .venv
 
 If a `.command` file reports that it has no permission to run, use `chmod +x "Launch Python.command"`.
 
-**Build the app.** Double-click `Source/Build App.command`. It creates `Phantom Gallbladder Control v1.0.app` next to the `Source` folder.
-
-## Windows
-
-Instructions and launch scripts for Windows will be added.
+**Build the app.** Double-click `Source-macOS/Build App.command`. It creates `Phantom Gallbladder Control v1.0.app` next to the `Source-macOS` folder.
 
 ## Firmware
 
 1. Close the control program and the Arduino Serial Monitor.
-2. Open `Source/firmware/PumpControlMega/PumpControlMega.ino` in the Arduino IDE. Keep the three `.h` files in the same folder.
+2. Open `firmware/PumpControlMega/PumpControlMega.ino` (in either source folder) in the Arduino IDE. Keep the three `.h` files in the same folder.
 3. Select **Arduino Mega or Mega 2560** and **ATmega2560**, choose the port and upload.
 4. Optional check: send `PING` at 9600 baud in the Serial Monitor. The board replies `FIRMWARE PUMP_UI_4`.
 
@@ -67,19 +100,24 @@ Pins: rings 1–4 on D5–D8, HX711 CLK on D22 and DAT on D24, outlet pressure t
 
 ## Self-check and tests
 
+From either source folder, with the virtual environment's Python (`.\.venv\Scripts\python.exe` on Windows, `.venv/bin/python` on macOS):
+
 ```bash
-.venv/bin/python main.py --check-install     # dependencies, 3D model and firmware files, no hardware
-.venv/bin/python main.py --no-3d             # start without the 3D view
-.venv/bin/python -m unittest discover -s tests -v
+python main.py --check-install                 # dependencies, 3D model and firmware files, no hardware
+python main.py --no-3d                         # start without the 3D view
+python main.py --software-3d                   # Windows only: software 3D rendering
+python -m unittest discover -s tests -v
 ```
 
 ## Documentation
 
-- `Source/User_Guide.md`: every mode, parameter, sensor function and troubleshooting step
-- `Source/Release_Notes.md`: changes and CSV columns
-- `Source/Verification.md`: what has and has not been tested
-- `Source/Learning_Guide.md`: learning Python from this program
+In each source folder:
+
+- `User_Guide.md`: every mode, parameter, sensor function and troubleshooting step
+- `Release_Notes.md`: changes and CSV columns
+- `Verification.md`: what has and has not been tested
+- `Learning_Guide.md`: learning Python from this program
 
 ## Licence
 
-MIT Licence (see `LICENSE`). Third-party licences are listed in `Source/THIRD_PARTY_NOTICES.md` and `Source/licenses/`.
+MIT Licence (see `LICENSE`). Third-party licences are listed in `THIRD_PARTY_NOTICES.md` and `licenses/` in each source folder.

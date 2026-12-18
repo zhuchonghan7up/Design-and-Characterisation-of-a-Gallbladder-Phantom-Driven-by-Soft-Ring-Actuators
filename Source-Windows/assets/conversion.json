@@ -1,0 +1,21 @@
+{
+  "source": "GallbladderDT.STEP",
+  "sourceBytes": 101063169,
+  "roots": 1,
+  "boundsInSourceUnits": [
+    -47.07748331379949,
+    -64.43061218638859,
+    -79.54513742621955,
+    38.564736664425496,
+    23.761576970823537,
+    13.247841597424644
+  ],
+  "linearDeflection": 0.15,
+  "angularDeflection": 0.35,
+  "outputBytes": 11573080,
+  "meshes": 169,
+  "nodes": 176,
+  "triangles": 475668,
+  "originalTriangles": 2639145,
+  "displayOptimization": "Per-part quadric mesh reduction; all assembly nodes preserved"
+}
