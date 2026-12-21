@@ -1,0 +1,101 @@
+/batch
+/config,noeldb,1     ! force off writing results to database
+*get,_wallstrt,active,,time,wall
+! ANSYS input file written by Workbench version 2026 R1
+/wb,file,start              !  signify a WB generated input file
+/solu
+/gst,on,on
+antype,0,rest,4,13,continue                   ! static analysis restart 
+nldiag,cont,iter           ! print out contact info each equilibrium iteration
+/com,****************************************************
+/com,******************* SOLVE FOR LS 4 OF 5 ****************
+esel,all
+/nopr
+/gopr
+autots,on                   ! User turned on automatic time stepping
+nsub,200,2000,20,OFF
+neqit,50
+time,4.
+outres,erase
+outres,all,none
+outres,nsol,all,
+outres,rsol,all
+outres,eangl,all
+outres,etmp,all
+outres,veng,all
+outres,nload,all,
+outres,strs,all,
+outres,epel,all,
+outres,eppl,all,
+outres,misc,all,_AllContacts
+outres,cont,all,
+outres,misc,all,
+stabilize,constant,energy,0.0001,no,0.2       !Stabilization turned ON by user
+solve
+/com,****************************************************
+/com,*************** FINISHED SOLVE FOR LS 4 *************
+rescontrol,define,last,last,,dele	   ! Program Controlled
+/com,****************************************************
+/com,******************* SOLVE FOR LS 5 OF 5 ****************
+esel,all
+/nopr
+/gopr
+autots,on                   ! User turned on automatic time stepping
+nsub,100,1000,20,OFF
+time,5.
+outres,erase
+outres,all,none
+outres,nsol,all,
+outres,rsol,all
+outres,eangl,all
+outres,etmp,all
+outres,veng,all
+outres,nload,all,
+outres,strs,all,
+outres,epel,all,
+outres,eppl,all,
+outres,misc,all,_AllContacts
+outres,cont,all,
+outres,misc,all,
+stabilize,constant,energy,0.0001,no,0.2       !Stabilization turned ON by user
+solve
+/com,****************************************************
+/com,*************** FINISHED SOLVE FOR LS 5 *************
+fini
+*get,_wallasol,active,,time,wall
+/nopr
+*get,_numnode,node,0,count
+*get,_numelem,elem,0,count
+*get, _MAXELEMNUM, elem, 0, NUM, MAX
+*get, _MAXNODENUM, node, 0, NUM, MAX,,,INTERNAL
+*get, _MAXELEMTYPE, etyp, 0, NUM, MAX
+*get, _MAXREALCONST, rcon, 0, NUM, MAX
+*get,_NSOLTHREADS,active,0,ntfs
+*get,_NSOLPROCESSES,active,0,npfs
+/gopr
+/post1
+xmlo,ENCODING,ISO-8859-1
+xmlo,parm
+/xml,parm,xml
+fini
+/gopr
+*get,_walldone,active,,time,wall
+_preptime=(_wallbsol-_wallstrt)*3600
+_solvtime=(_wallasol-_wallbsol)*3600
+_posttime=(_walldone-_wallasol)*3600
+_totaltim=(_walldone-_wallstrt)*3600
+*get,_dlbratio,active,0,solu,dlbr
+*get,_combtime,active,0,solu,comb
+*get,_ssmode,active,0,solu,ssmm
+*get,_ndofs,active,0,solu,ndof
+*get,_sol_end_time,active,0,set,time
+*if,_sol_end_time,eq,5.000000,then
+/fclean				!clean distributed files
+*endif
+/com,--- Total number of nodes = %_numnode%
+/com,--- Total number of elements = %_numelem%
+/com,--- Element load balance ratio = %_dlbratio%
+/com,--- Time to combine distributed files = %_combtime%
+/com,--- Sparse memory mode = %_ssmode%
+/com,--- Number of DOF = %_ndofs%
+/wb,file,end               ! done with WB generated input
