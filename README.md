@@ -135,4 +135,4 @@ The author thanks Professor Peter Xu for his research supervision and guidance, 
 
 ## Copyright and licence
 
-Copyright © 2026 Yuzhe Zhu for the original contributions of the author. The software and firmware are released under the MIT Licence (see `LICENSE`). Third-party materials and pre-existing research contributions remain subject to their own ownership and licence terms; third-party software licences are listed in `THIRD_PARTY_NOTICES.md` and `licenses/` in each source folder.
+Copyright © 2026 Yuzhe Zhu for the original contributions of the author. The software and firmware are released under the MIT Licence (see `LICENSE`). The MIT Licence does not extend to the CAD models, engineering drawings, finite element models or experimental datasets unless explicitly stated otherwise. Third-party materials and pre-existing research contributions remain subject to their own ownership and licence terms; third-party software licences are listed in `THIRD_PARTY_NOTICES.md` and `licenses/` in each source folder.
