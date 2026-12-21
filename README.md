@@ -120,6 +120,19 @@ In each source folder:
 - `Verification.md`: what has and has not been tested
 - `Learning_Guide.md`: learning Python from this program
 
-## Licence
+## Academic attribution
 
-MIT Licence (see `LICENSE`). Third-party licences are listed in `THIRD_PARTY_NOTICES.md` and `licenses/` in each source folder.
+This project was developed as part of a Master of Engineering thesis in Mechatronics at the Department of Mechanical and Mechatronics Engineering, Waipapa Taumata Rau, University of Auckland, New Zealand.
+
+- Author and developer: Yuzhe Zhu
+- Research supervisor: Professor Peter Xu
+- Institution: Waipapa Taumata Rau, University of Auckland
+- Year: 2026
+
+## Acknowledgements
+
+The author thanks Professor Peter Xu for his research supervision and guidance, and the University of Auckland for the facilities and resources that supported this research.
+
+## Copyright and licence
+
+Copyright © 2026 Yuzhe Zhu for the original contributions of the author. The software and firmware are released under the MIT Licence (see `LICENSE`). Third-party materials and pre-existing research contributions remain subject to their own ownership and licence terms; third-party software licences are listed in `THIRD_PARTY_NOTICES.md` and `licenses/` in each source folder.
