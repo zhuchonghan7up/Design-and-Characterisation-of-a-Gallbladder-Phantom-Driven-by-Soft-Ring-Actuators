@@ -20,43 +20,39 @@ Contents
 
 ## 1. Installing and starting the program
 
-### 1.1 Install Python (once)
+**Packaged app.** On Apple silicon, extract the macOS ZIP from the [software release](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases/tag/thesis-v1.0) and open **Phantom Gallbladder Control v1.0.app**. No build or separate Python installation is needed. The original ZIP does not contain the source folder mentioned in its start-up note.
 
-1. Download the macOS installer for Python 3.12 or 3.13 from https://www.python.org/downloads/ and install it. Python 3.11–3.14 all work; the `python3` that ships with macOS may be too old.
-2. Nothing else needs installing by hand. The program's own packages (PySide6, NumPy, pyserial) are installed automatically the first time, which needs an internet connection.
+**Source or firmware.** Download the [repository archive](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/archive/refs/heads/main.zip) and open `Source-macOS`. The firmware is in `firmware/PumpControlMega/` within that folder. Use the source instructions below on an Intel Mac.
 
-### 1.2 Build the app (recommended)
+### 1.1 Python for source use
 
-1. Open the `Source` folder.
-2. Double-click **Build App.command**. A Terminal window opens and shows the progress. The first build takes a few minutes.
-3. When it prints `Done.`, `Phantom Gallbladder Control v1.0.app` is next to the `Source` folder. Press any key to close the Terminal window.
-4. From now on, double-click the app. Python is no longer needed to run it; you can also drag the app into Applications.
+Install Python 3.11–3.14 from [python.org](https://www.python.org/downloads/). The first launch from source requires internet access to install dependencies.
 
-After changing anything in `Source`, double-click Build App.command again: the app contains a copy of the source from the time it was built.
+### 1.2 Build a local app
 
-### 1.3 Run from source (without building)
+Open `Source-macOS` and double-click **Build App.command**. The script builds **Phantom Gallbladder Control v1.0.app** beside the source folder. Rebuild after changing the source.
 
-Double-click **Launch Python.command** in `Source`. The first run creates a `.venv` folder and installs the packages; later runs start at once. If an install fails (for example without internet), the next double-click tries again.
+### 1.3 Run from source
+
+In `Source-macOS`, double-click **Launch Python.command**. It creates the virtual environment and installs the packages on first use.
 
 ### 1.4 If macOS blocks a file
 
-Files downloaded from the internet or copied from another computer may be blocked the first time ("cannot verify the developer" or "cannot be opened").
+The packaged app is unsigned. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands below do not require the launcher to be executable.
 
-- Close the message, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, then double-click the file again.
-- Or open Terminal, type `xattr -dr com.apple.quarantine ` (with a space at the end), drag the whole program folder into the window and press Return.
-- If a `.command` file says it has no permission to run, type `chmod +x ` in Terminal, drag the file into the window and press Return.
-
-An app that you built yourself with Build App.command is not blocked.
-
----
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+```
 
 ## 2. Uploading the firmware to the Arduino Mega
 
-The Mega must run the firmware in `Source/firmware/PumpControlMega/`. Upload it once, and again whenever this package updates it (v1.0 added the fixed Tonic level, so a Mega programmed before that needs the new firmware).
+The Mega must run the firmware in `Source-macOS/firmware/PumpControlMega/`. Upload it once, and again whenever this package updates it (v1.0 added the fixed Tonic level, so a Mega programmed before that needs the new firmware).
 
 1. Install the **Arduino IDE** (version 2) from https://www.arduino.cc/en/software if it is not installed.
 2. **Quit Phantom Gallbladder Control** and close any other program that uses the Mega's port. Only one program can use the port at a time.
-3. In the Arduino IDE choose **File → Open** and open `Source/firmware/PumpControlMega/PumpControlMega.ino`. The three `.h` files in the same folder open as tabs; they must stay in that folder. No extra library is needed.
+3. In the Arduino IDE choose **File → Open** and open `Source-macOS/firmware/PumpControlMega/PumpControlMega.ino`. The three `.h` files in the same folder open as tabs; they must stay in that folder. No extra library is needed.
 4. Connect the Mega with a USB **data** cable.
 5. Choose **Tools → Board → Arduino AVR Boards → Arduino Mega or Mega 2560**, and **Tools → Processor → ATmega2560 (Mega 2560)**.
 6. Choose **Tools → Port** and pick the Mega, shown as `/dev/cu.usbmodem…` (or `/dev/cu.wchusbserial…` for boards with a CH340 chip; these need the CH340 macOS driver).
@@ -143,7 +139,7 @@ Rules: Run duration ≤ Cycle duration; every Start < Cycle duration.
 
 A ring whose on-period runs past the end of the cycle continues into the next cycle. With the defaults, Ring 4 starts at 1500 ms and stays on until 500 ms of the next cycle, so Rings 1 and 4 are on together at the start of each cycle. This is intended.
 
-**Example (the timing of the peristaltic programme in the thesis):** Target PWM 77, Run duration 4000, Cycle duration 8000, Starts 0 / 2000 / 4000 / 6000. Each ring is on for 4 s, successive rings start 2 s apart, so neighbouring rings overlap for 2 s, and the pattern repeats every 8 s.
+**Timing example (the main cyclic trials used PWM 120):** Target PWM 77, Run duration 4000, Cycle duration 8000, Starts 0 / 2000 / 4000 / 6000. Each ring is on for 4 s, successive rings start 2 s apart, so neighbouring rings overlap for 2 s, and the pattern repeats every 8 s.
 
 | Time in cycle (s) | 0–2 | 2–4 | 4–6 | 6–8 |
 |---|---|---|---|---|
@@ -186,7 +182,9 @@ With an off interval, every step becomes a pulse: the level is held for the step
 
 Set **Starting target PWM = Maximum target PWM**. The PWM increment is then unused and may be 0. All four rings switch on at that PWM for the step duration, switch off for the off interval, and repeat. The description under the parameters changes to "Fixed level" to confirm.
 
-**Example:** Starting 77, Maximum 77, Increment 0, Step duration 8000, Off interval 8000 gives 8 s on, 8 s off at PWM 77 (about 35 kPa), a 16 s cycle.
+**Example:** For fixed-level operation, Starting 77, Maximum 77, Increment 0, Step duration 8000, Off interval 8000 gives 8 s on, 8 s off at PWM 77 (about 35 kPa), a 16 s cycle.
+
+The main simultaneous cycling trials in the thesis used a ramp from PWM 40 to 120 and back to 40, with increments of 5 every 500 ms and no off interval.
 
 With **Off interval 0** the rings stay on continuously at that level.
 
@@ -339,4 +337,4 @@ The Mega stops all rings by itself when the net mass reaches the target (two sam
 | Run stopped by itself | Read the stop reason: target reached, weight fault, pressure fault or link time-out |
 | No 3D model | The window shows the OpenGL error; desktop OpenGL 2.1 is required |
 | Program changed but the app did not | Run Build App.command again (Section 1.2) |
-| Missing packages when running from source | Delete the `.venv` folder in Source and double-click Launch Python.command again |
+| Missing packages when running from source | Delete the `.venv` folder in Source-macOS and double-click Launch Python.command again |

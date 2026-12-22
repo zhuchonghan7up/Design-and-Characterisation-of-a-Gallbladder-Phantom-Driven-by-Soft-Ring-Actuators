@@ -144,7 +144,7 @@ Rules: Run duration ≤ Cycle duration; every Start < Cycle duration.
 
 A ring whose on-period runs past the end of the cycle continues into the next cycle. With the defaults, Ring 4 starts at 1500 ms and stays on until 500 ms of the next cycle, so Rings 1 and 4 are on together at the start of each cycle. This is intended.
 
-**Example (the timing of the peristaltic programme in the thesis):** Target PWM 77, Run duration 4000, Cycle duration 8000, Starts 0 / 2000 / 4000 / 6000. Each ring is on for 4 s, successive rings start 2 s apart, so neighbouring rings overlap for 2 s, and the pattern repeats every 8 s.
+**Timing example (the main cyclic trials used PWM 120):** Target PWM 77, Run duration 4000, Cycle duration 8000, Starts 0 / 2000 / 4000 / 6000. Each ring is on for 4 s, successive rings start 2 s apart, so neighbouring rings overlap for 2 s, and the pattern repeats every 8 s.
 
 | Time in cycle (s) | 0–2 | 2–4 | 4–6 | 6–8 |
 |---|---|---|---|---|
@@ -187,7 +187,9 @@ With an off interval, every step becomes a pulse: the level is held for the step
 
 Set **Starting target PWM = Maximum target PWM**. The PWM increment is then unused and may be 0. All four rings switch on at that PWM for the step duration, switch off for the off interval, and repeat. The description under the parameters changes to "Fixed level" to confirm.
 
-**Example:** Starting 77, Maximum 77, Increment 0, Step duration 8000, Off interval 8000 gives 8 s on, 8 s off at PWM 77 (about 35 kPa), a 16 s cycle.
+**Example:** For fixed-level operation, Starting 77, Maximum 77, Increment 0, Step duration 8000, Off interval 8000 gives 8 s on, 8 s off at PWM 77 (about 35 kPa), a 16 s cycle.
+
+The main simultaneous cycling trials in the thesis used a ramp from PWM 40 to 120 and back to 40, with increments of 5 every 500 ms and no off interval.
 
 With **Off interval 0** the rings stay on continuously at that level.
 

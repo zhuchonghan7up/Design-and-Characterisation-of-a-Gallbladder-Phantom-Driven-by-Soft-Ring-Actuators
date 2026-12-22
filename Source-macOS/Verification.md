@@ -1,13 +1,11 @@
 # Verification
 
-## v1.2.3 (Windows version)
+## macOS v1.0
 
-The automated tests cover the cycle boundaries of three modes, the hold functions, freezing on stop, resetting for a new run, the CSV metadata and compatibility with the older CSV format.
+The packaged Apple silicon application was built with **Build App.command** and opened on an Apple silicon Mac. The build script runs a start-up check. This checks the software installation and does not establish hardware performance.
 
-Windows 11 + Python 3.13 + PySide6 6.12: all 68 automated tests passed. These include 16 serial and controller tests that previously ran only on the Mac and now use an in-memory virtual serial port, and the pressure integer-width test run with the local Arduino AVR compiler. Only the host C++ firmware simulation was skipped, because no g++ or clang++ was installed. `main.py --check-install` and the self-check of the packaged exe both passed. The program was started on a real desktop and a screenshot confirmed that the 3D model, the pressure labels and the layout display correctly.
+The firmware and core controller logic are shared with Windows. Platform launchers and graphics integration differ. The [Windows verification record](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/blob/main/Source-Windows/Verification.md) applies to Windows only.
 
-The real hardware (Mega serial link, pumps, sensors) was not run on Windows.
+## Historical Windows tests
 
-## macOS version
-
-The source code is the same as the Windows version. The .app must be built on a Mac by double-clicking Build App.command; the build script runs the new program once as a self-check. The .app has been built with Build App.command and opened on an Apple silicon Mac.
+An earlier Windows v1.2.3 build passed 68 automated tests. The host C++ firmware simulation was skipped. That run did not use a physical Arduino, pump or sensor. These results belong to the earlier Windows build and do not give a macOS test count.

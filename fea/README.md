@@ -4,12 +4,14 @@ These files accompany Sections 3.4, 4.1, 4.2 and 6.5 and Appendix B of the thesi
 
 ## Check the two saved endpoints
 
-Open a terminal in this folder. Python 3 and NumPy are sufficient to recompute the two reported volume reductions. Pillow is also needed to draw the two panels of Figure 6.5.
+Open a terminal in this folder. Python 3 and NumPy are sufficient to recompute the two reported volume reductions. Add Pillow to render a supplementary comparison of the undeformed baseline geometry and its loaded state.
 
 ```text
 python postprocessing/check_endpoints.py
 python postprocessing/plot_states.py plots
 ```
+
+The plotting script uses the **baseline repeat** for both views. Its left panel shows the undeformed mesh at **0 kPa**. Thesis Figure 6.5(c) instead shows the first converged state of the softer wall at **0.35 kPa**. That early state is not included in the endpoint archives. The right panel uses the **35 kPa** baseline data for Figure 6.5(d). The script renders its own view and colour scale.
 
 The check uses the stored wall node coordinates in metres and converts them to millimetres. The NPZ archives contain node IDs and the final displacement vectors in millimetres. The initial lumen volume is 47.648809 mL. At 35 kPa the decrease is 3.872244 mL for the repeat and 4.367926 mL with reduced wall stiffness. These are geometric volume changes in an empty model. The plot uses the initial coordinates of the SOLID187 mesh and the final three displacement components at true scale. Each exterior six-node triangle is divided into four linear triangles. Colours on the loaded view show displacement magnitude. The maximum over the exported assembly nodes is 4.895172 mm. The plots share one orthographic projection and scale. They are derived from numerical data, independently of the Mechanical interface.
 

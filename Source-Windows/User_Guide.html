@@ -200,7 +200,7 @@ a{color:#356975}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:
 </table>
 <p>Rules: Run duration ≤ Cycle duration; every Start &lt; Cycle duration.</p>
 <p>A ring whose on-period runs past the end of the cycle continues into the next cycle. With the defaults, Ring 4 starts at 1500 ms and stays on until 500 ms of the next cycle, so Rings 1 and 4 are on together at the start of each cycle. This is intended.</p>
-<p><strong>Example (the timing of the peristaltic programme in the thesis):</strong> Target PWM 77, Run duration 4000, Cycle duration 8000, Starts 0 / 2000 / 4000 / 6000. Each ring is on for 4 s, successive rings start 2 s apart, so neighbouring rings overlap for 2 s, and the pattern repeats every 8 s.</p>
+<p><strong>Timing example (the main cyclic trials used PWM 120):</strong> Target PWM 77, Run duration 4000, Cycle duration 8000, Starts 0 / 2000 / 4000 / 6000. Each ring is on for 4 s, successive rings start 2 s apart, so neighbouring rings overlap for 2 s, and the pattern repeats every 8 s.</p>
 <table>
 <thead>
 <tr>
@@ -274,7 +274,8 @@ a{color:#356975}nav{padding:14px;background:#e9eeec;border-radius:8px;font-size:
 <p><strong>Cycle count:</strong> one cycle each time the ramp returns to the starting PWM.</p>
 <h3 id="fixed-level-onoff-cycling-at-one-pwm">6.2 Fixed level (on/off cycling at one PWM)</h3>
 <p>Set <strong>Starting target PWM = Maximum target PWM</strong>. The PWM increment is then unused and may be 0. All four rings switch on at that PWM for the step duration, switch off for the off interval, and repeat. The description under the parameters changes to &quot;Fixed level&quot; to confirm.</p>
-<p><strong>Example:</strong> Starting 77, Maximum 77, Increment 0, Step duration 8000, Off interval 8000 gives 8 s on, 8 s off at PWM 77 (about 35 kPa), a 16 s cycle.</p>
+<p><strong>Example:</strong> For fixed-level operation, Starting 77, Maximum 77, Increment 0, Step duration 8000, Off interval 8000 gives 8 s on, 8 s off at PWM 77 (about 35 kPa), a 16 s cycle.</p>
+<p>The main simultaneous cycling trials in the thesis used a ramp from PWM 40 to 120 and back to 40, with increments of 5 every 500 ms and no off interval.</p>
 <p>With <strong>Off interval 0</strong> the rings stay on continuously at that level.</p>
 <p><strong>Cycle count:</strong> one cycle per on/off pair. This needs the firmware of this package (Section 2); with older firmware the program asks you to upload it.</p>
 <h3 id="option-hold-at-maximum-pwm">6.3 Option: Hold at maximum PWM</h3>

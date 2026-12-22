@@ -2,7 +2,7 @@
 
 I built a silicone gallbladder with four independently controlled pneumatic rings to test how different contraction patterns affect emptying. The rig measures outlet pressure and the volume of liquid collected.
 
-[Mechanical design](#mechanical-design) · [Simulation](#simulation-and-bench-comparison) · [Control app](#control-app) · [Reference videos](#reference-videos) · [Downloads](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases) · [Reuse and attribution](#copyright-and-licence)
+[Mechanical design](#mechanical-design) · [Simulation](#simulation-and-bench-comparison) · [Control app](#control-app) · [Reference videos](#reference-videos) · [Downloads](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases) · [Copyright and licence](#copyright-and-licence)
 
 <p align="center">
   <a href="docs/images/test-rig.jpg"><img src="docs/images/test-rig.jpg" width="42%" alt="Full laboratory rig with the mounted phantom, outlet pressure transducer and collection cup on a load cell"></a>
@@ -52,7 +52,7 @@ I built the Windows and macOS app in Python with PySide6. It connects to an Ardu
 
 ![The macOS control interface in its disconnected state, showing the 3D assembly, channel settings and four actuation modes.](docs/images/controller.png)
 
-**Live sensor data.** The upper plot shows collected volume or net mass. The lower plot shows outlet pressure on the same time axis. The app records all three values in a single CSV file.
+**Live sensor data.** The upper plot shows collected volume or net mass. The lower plot shows outlet pressure on the same time axis. The app records all three values in a single CSV file. Open **Sensor settings** here or select **Calibration** in the main window to reach the same dialogue.
 
 ![The Weight / Volume & Pressure window showing 60 seconds of collected volume in mL above outlet pressure in kPa, with CSV recording and export controls.](docs/images/sensor-monitor.png)
 
@@ -88,13 +88,13 @@ These videos show how researchers use soft pneumatic actuators to mimic the hear
 
 The two source folders share the same firmware, serial protocol, controller, motion modes, sensor processing and data recording. They differ in the platform-specific start-up code: the Windows version selects a 3D renderer automatically and falls back to software rendering or no 3D view, and the macOS version includes a fix for Qt plug-ins hidden by the macOS file system. Each folder was tested on its own platform.
 
-Packaged applications are attached to the [Releases](../../releases) page rather than stored in the repository.
+Packaged applications are attached to the [Releases](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases/tag/thesis-v1.0) page rather than stored in the repository.
 
 ## Requirements
 
 - Arduino Mega 2560 Rev3, wired as described in the thesis (Appendix E)
 - Python 3.11–3.14 from [python.org](https://www.python.org/downloads/), only to run from source (tested: Python 3.13 x64 on Windows)
-- Python packages, installed automatically: PySide6-Essentials 6.12.0, pyserial 3.5, NumPy 2.3 or later
+- Python packages, installed automatically: PySide6-Essentials 6.12.0, pyserial 3.5, NumPy 2.3 or later in the 2.x series
 - Arduino IDE 2 to upload the firmware
 - Desktop OpenGL 2.1 for the 3D view (Windows can also use software rendering)
 
@@ -102,7 +102,7 @@ Packaged applications are attached to the [Releases](../../releases) page rather
 
 **Packaged application.** Download `Phantom-Gallbladder-Control-v1.0-Windows-x64.zip` from Releases and extract the whole archive; do not start the program from inside the zip file. Double-click **Phantom Gallbladder Control.exe**. Keep the executable, `_internal`, `Source` and the other files in the same folder. The packaged application includes its own Python runtime.
 
-The application is not signed. If Windows SmartScreen shows "Windows protected your PC", select **More info** and then **Run anyway**. Some antivirus programs flag unsigned applications built with PyInstaller; if the program is quarantined, restore it or run it from source.
+The executable is unsigned. Check the download against the SHA-256 digest on the release page. If Windows blocks it, keep the protection in place and use the reviewed source files or contact your IT administrator.
 
 The extracted folder also contains:
 
@@ -134,19 +134,9 @@ The output is `Source-Windows\dist\Phantom Gallbladder Control\`. The scripts in
 
 ## macOS
 
-**Packaged application.** Download `Phantom-Gallbladder-Control-v1.0-MacOS.zip` from Releases and extract it. The application is not signed with an Apple developer certificate, so macOS blocks the first launch with "Apple could not verify … is free of malware". Select **Done** (not Move to Bin), open **System Settings → Privacy & Security** and select **Open Anyway**. Each newly downloaded or extracted copy needs this once. To avoid it, remove the quarantine attribute before extracting:
+**Packaged application (Apple silicon).** Download the macOS ZIP from [thesis-v1.0](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases/tag/thesis-v1.0), extract it and open **Phantom Gallbladder Control v1.0.app**. The application contains its own Python runtime. The original ZIP has an outdated build note. The `Source` folder and build scripts mentioned there are not part of that archive.
 
-```bash
-xattr -d com.apple.quarantine Phantom-Gallbladder-Control-v1.0-MacOS.zip
-```
-
-or from an extracted folder:
-
-```bash
-xattr -dr com.apple.quarantine <extracted folder>
-```
-
-The packaged application was built on Apple silicon. On an Intel Mac, run from source or build the app on that Mac.
+For source code, firmware or an Intel Mac, download the [project files](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/archive/refs/heads/main.zip) and use [Source-macOS](Source-macOS/). The application is unsigned. Verify the download before use. If macOS blocks it, use the reviewed source or consult your IT administrator.
 
 **Run from source.** Double-click `Source-macOS/Launch Python.command`. The first run creates a virtual environment and installs the packages. The equivalent Terminal commands, from the `Source-macOS` folder, are:
 
@@ -165,7 +155,7 @@ If a `.command` file reports that it has no permission to run, use `chmod +x "La
 1. Close the control program and the Arduino Serial Monitor.
 2. Open `firmware/PumpControlMega/PumpControlMega.ino` (in either source folder) in the Arduino IDE. Keep the three `.h` files in the same folder.
 3. Select **Arduino Mega or Mega 2560** and **ATmega2560**, choose the port and upload.
-4. Optional check: send `PING` at 9600 baud in the Serial Monitor. The board replies `FIRMWARE PUMP_UI_4`.
+4. For an optional check, select **Newline** at 9600 baud and send `PING` in the Serial Monitor. Look for `PONG` and `FIRMWARE PUMP_UI_4` in the reply. Close the monitor before connecting the app.
 
 Pins: rings 1–4 on D5–D8, HX711 CLK on D22 and DAT on D24, outlet pressure transducer on A0.
 
@@ -206,15 +196,8 @@ The author thanks Professor Peter Xu for his research supervision and guidance, 
 
 Copyright © 2026 Yuzhe Zhu for the author's original contributions.
 
-**Designs, data and other research materials.** You may use, copy, modify and redistribute the original research materials in this repository, including CAD and STL files, engineering drawings, finite element models and results, experimental datasets, photographs and figures. You may also build devices from the designs.
+**Software and firmware.** The application code, analysis scripts and Arduino firmware are distributed under the [MIT licence](LICENSE). Retain the copyright and permission notices in copies or substantial portions of the software.
 
-To use these materials under this permission, **credit Yuzhe Zhu, name the project and link to this repository**. Include the credit with the material or in the accompanying documentation, paper, presentation or product credits.
+**Research materials.** The MIT licence does not extend to the CAD and STL files, engineering drawings, finite element models and results, experimental data, photographs or figures. This notice grants no separate permission to reproduce, modify or redistribute these materials or to manufacture devices from the designs. Where permission is required, contact the relevant rights holder before reuse.
 
-**Software and firmware.** The [MIT licence](LICENSE) covers the project software, firmware, analysis scripts and associated software documentation. You must retain the copyright and permission notices in all copies or substantial portions of the software. Please also cite this project when you use the software in your work.
-
-**Suggested credit**
-
-> Yuzhe Zhu (2026). *Design and Characterisation of a Gallbladder Phantom Driven by Soft Ring Actuators*. University of Auckland.<br>
-> <https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators>
-
-**Third-party materials.** These permissions apply only to contributions that Yuzhe Zhu has the right to license. Third-party materials and pre-existing contributions retain their own terms. See the [Windows notices](Source-Windows/THIRD_PARTY_NOTICES.md) and [macOS notices](Source-macOS/THIRD_PARTY_NOTICES.md).
+**Third-party materials.** Third-party materials and pre-existing contributions remain subject to their own ownership and licence terms. See the [Windows notices](Source-Windows/THIRD_PARTY_NOTICES.md) and [macOS notices](Source-macOS/THIRD_PARTY_NOTICES.md).

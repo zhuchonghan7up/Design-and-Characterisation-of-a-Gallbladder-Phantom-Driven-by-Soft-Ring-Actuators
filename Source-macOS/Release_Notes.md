@@ -4,7 +4,7 @@ Progressive and Individual now have separate Hold checkboxes. Upload the updated
 
 ## macOS version
 
-Same source code as the Windows version. The first time, double-click Build App.command in Source to create Phantom Gallbladder Control v1.0.app, or double-click Launch Python.command to run directly from the source. The first run needs internet and Python 3.11 or newer.
+The Windows and macOS versions share firmware, controller logic and the serial protocol. Their launchers and platform integrations differ. Use the packaged app directly on Apple silicon. For a local build, use **Build App.command** in `Source-macOS` from the repository with Python 3.11–3.14.
 
 ## Changes in v1.0
 
@@ -17,13 +17,9 @@ Same source code as the Windows version. The first time, double-click Build App.
 
 ## macOS package
 
-- Chinese file names that appeared garbled after unzipping on Windows have been fixed.
-- The .command scripts are executable again.
-- The duplicated nested folder has been removed.
-- All documents and code comments are now in English, and the documents describe Mac paths and steps. The program's interface still offers English and Simplified Chinese.
-- The Help menu now opens the documents in this package (User guide, Learning guide, Release notes).
+The packaged download contains the app and selected user documentation. The source folder, build scripts, tests and editable guides are available in [Source-macOS](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/tree/main/Source-macOS). The application identifies itself as v1.0. The original Mac bundle has a separate build metadata value of 0.0.0.
 
-## v1.2.3: run configuration in the CSV
+## Earlier v1.2.3 feature — run configuration in the CSV
 
 Start CSV recording and Export CSV add the complete configuration of the actual run to every row; the existing sensor, calibration and cycle-count columns are kept. The Mega reports the configuration after it accepts a command, and it is matched to the sensor data by `run_id`, not taken from whatever the window shows at export time. Each run keeps its own configuration, also after a mode change or a new Start.
 

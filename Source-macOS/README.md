@@ -6,8 +6,11 @@ V1.0 is the thesis release. It adds Progressive and Individual hold options. A s
 
 ## Getting started
 
-1. **Use the program.** In `Source`, double-click **Build App.command** once (a few minutes, needs internet). It creates `Phantom Gallbladder Control v1.0.app` next to the `Source` folder; from then on, double-click the app.
-2. **Run from source.** Double-click **Launch Python.command**. The first run creates a virtual environment and installs the requirements; if the install fails, the next double-click retries it. The same steps in Terminal:
+**Packaged app.** On Apple silicon, extract the macOS ZIP from the [software release](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases/tag/thesis-v1.0) and open **Phantom Gallbladder Control v1.0.app**. No build or separate Python installation is needed. The original ZIP does not contain the source folder mentioned in its start-up note.
+
+**Source or firmware.** Download the [repository archive](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/archive/refs/heads/main.zip) and open `Source-macOS`. The firmware is in `firmware/PumpControlMega/` within that folder. Use the source instructions below on an Intel Mac.
+
+**Run from source.** Install Python 3.11–3.14 and double-click **Launch Python.command** in `Source-macOS`. The first run installs the dependencies. To run manually, open Terminal in the same folder and enter
 
 ```bash
 python3 -m venv .venv
@@ -15,9 +18,11 @@ python3 -m venv .venv
 .venv/bin/python main.py
 ```
 
-Python 3.11–3.14 is required (install 3.12 or 3.13 from python.org; the python3 that ships with macOS may be too old). On the Mac the Mega appears as a port such as `/dev/cu.usbmodem…`; if the list is empty, check the USB cable. User settings are stored in `~/Library/Preferences/com.phantomlab.GallbladderNativePython.plist`.
+**Build locally.** Double-click **Build App.command** in the source folder. The new app appears next to that folder.
 
-**If macOS blocks the first launch.** A `.command` file downloaded from the internet or copied from another computer may trigger "cannot verify the developer". Close the message, open System Settings → Privacy & Security, and click "Open Anyway" at the bottom of the page. Alternatively, run `xattr -dr com.apple.quarantine <folder>` once on the whole folder in Terminal. An app built on this Mac with Build App.command is not affected.
+The packaged app is unsigned. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands above do not require the launcher to be executable.
+
+The Mega normally appears as `/dev/cu.usbmodem…`. If no port appears, check the USB data cable and the driver for the board.
 
 ## Documents
 
