@@ -1,8 +1,66 @@
-# Design and Characterisation of a Gallbladder Phantom Driven by Soft Ring Actuators
+# Soft robotic gallbladder phantom
 
-Control software, Arduino firmware and 3D model files for a silicone gallbladder phantom driven by four fibre-reinforced soft ring actuators. The work forms part of an ME thesis in Mechatronics at the University of Auckland (2026).
+I built a silicone gallbladder with four independently controlled pneumatic rings to test how different contraction patterns affect emptying. The rig measures outlet pressure and the volume of liquid collected.
 
-The desktop application drives the four rings through an Arduino Mega 2560, shows the phantom as a 3D model, and records collected volume and outlet pressure.
+[Mechanical design](#mechanical-design) · [Simulation](#simulation-and-bench-comparison) · [Control app](#control-app) · [Downloads](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases)
+
+<p align="center">
+  <a href="docs/images/test-rig.jpg"><img src="docs/images/test-rig.jpg" width="42%" alt="Full laboratory rig with the mounted phantom, outlet pressure transducer and collection cup on a load cell"></a>
+  <a href="docs/images/ring-assembly.jpg"><img src="docs/images/ring-assembly.jpg" width="56%" alt="Four braided pneumatic rings fitted around the silicone body, with separate supply lines above"></a>
+</p>
+
+*The complete test rig (left) and the four braided rings with separate air lines (right).*
+
+<!-- Add the demonstration video link here when available. -->
+
+## Mechanical design
+
+The silicone body tapers at both ends, so I sized each ring to fit its position. When air inflates a tube, its braided sleeve shortens around the body and squeezes the wall.
+
+<table>
+<tr>
+<td width="59%" align="center"><a href="docs/images/assembly.png"><img src="docs/images/assembly.png" width="100%" alt="SolidWorks assembly drawing of the pear-shaped silicone body and four pneumatic rings, with numbered callouts"></a></td>
+<td width="41%" valign="middle">
+<strong>Assembly</strong><br><br>
+<strong>1</strong> &nbsp; Silicone body<br>
+<strong>2</strong> &nbsp; Ring tube<br>
+<strong>3</strong> &nbsp; Braid<br>
+<strong>4</strong> &nbsp; Air inlet
+</td>
+</tr>
+</table>
+
+[Assembly drawing (PDF)](drawings/C.5%20Ring%20connectors.pdf) · [SolidWorks files](cad/) · [STL models](models/stl/)
+
+## Simulation and bench comparison
+
+**Where did the wall move most?** The Ansys model predicted the greatest wall displacement near the rounded end of the phantom, just to the left of the first ring.
+
+![Thesis Figure 6.5. The upper panels show the phantom at rest and under simultaneous actuation at 35 kPa. The lower panels show displacement for the softer wall at 0.35 kPa and the baseline wall at 35 kPa.](docs/images/figure-6-5.png)
+
+*Figure 6.5 from the thesis.* Compare **(b)** and **(d)** at a nominal 35 kPa. The baseline simulation predicted a maximum displacement of **4.90 mm** across the assembly. Panel **(c)** shows the first converged step (0.35 kPa) of a separate simulation with half the wall stiffness. It provides a visual reference only.
+
+The model describes an empty shell. I measured liquid collection separately on the bench.
+
+[Ansys inputs and results](fea/) · [Check the saved results](fea/postprocessing/check_endpoints.py)
+
+## Control app
+
+I built the Windows and macOS app in Python with PySide6. It connects to an Arduino Mega 2560 over USB.
+
+**Ring control.** Choose one of four actuation modes, set the ring timings and preview the sequence on the 3D model.
+
+![The macOS control interface in its disconnected state, showing the 3D assembly, channel settings and four actuation modes.](docs/images/controller.png)
+
+**Live sensor data.** The upper plot shows collected volume or net mass. The lower plot shows outlet pressure on the same time axis. The app records all three values in a single CSV file.
+
+![The Weight / Volume & Pressure window showing 60 seconds of collected volume in mL above outlet pressure in kPa, with CSV recording and export controls.](docs/images/sensor-monitor.png)
+
+[Windows source](Source-Windows/) · [macOS source](Source-macOS/) · [Arduino firmware](Source-Windows/firmware/PumpControlMega/) · [Installation](#requirements)
+
+## Thesis
+
+Yuzhe Zhu, *Design and Characterisation of a Gallbladder Phantom Driven by Soft Ring Actuators*. Master of Engineering, University of Auckland, 2026. Supervised by Professor Peter Xu.
 
 ## Repository contents
 
