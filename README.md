@@ -2,7 +2,7 @@
 
 I built a silicone gallbladder with four independently controlled pneumatic rings to test how different contraction patterns affect emptying. The rig measures outlet pressure and the volume of liquid collected.
 
-[Mechanical design](#mechanical-design) · [Simulation](#simulation-and-bench-comparison) · [Control app](#control-app) · [Downloads](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases) · [Reuse and attribution](#copyright-and-licence)
+[Mechanical design](#mechanical-design) · [Simulation](#simulation-and-bench-comparison) · [Control app](#control-app) · [Reference videos](#reference-videos) · [Downloads](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases) · [Reuse and attribution](#copyright-and-licence)
 
 <p align="center">
   <a href="docs/images/test-rig.jpg"><img src="docs/images/test-rig.jpg" width="42%" alt="Full laboratory rig with the mounted phantom, outlet pressure transducer and collection cup on a load cell"></a>
@@ -61,6 +61,17 @@ I built the Windows and macOS app in Python with PySide6. It connects to an Ardu
 ## Thesis
 
 Yuzhe Zhu, *Design and Characterisation of a Gallbladder Phantom Driven by Soft Ring Actuators*. Master of Engineering, University of Auckland, 2026. Supervised by Professor Peter Xu.
+
+## Reference videos
+
+These videos show how researchers use soft pneumatic actuators to mimic the heart’s pumping action and assist ventricular contraction.
+
+| Video | Published by |
+| --- | --- |
+| [How We Make Soft Robotic Hearts](https://www.youtube.com/watch?v=k46MASm2of0) | Rusty Squid |
+| [Design of a Soft Robotic Artificial Cardiac Wall](https://www.youtube.com/watch?v=UmNYWCfY_H8) | Johannes Overvelde (Bas) |
+| [Robotic Cardiac Compression Device for the Treatment of Heart Failure](https://www.youtube.com/watch?v=JYr_KeW8Pkw) | Dr. Do's Soft Robotics |
+| [Dr Ellen Roche on soft robotic heart sleeves at Inspirefest 2017](https://www.siliconrepublic.com/video/ellen-roche-soft-robotics-inspirefest-2017) | Silicon Republic |
 
 ## Repository contents
 
