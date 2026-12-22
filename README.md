@@ -2,7 +2,7 @@
 
 I built a silicone gallbladder with four independently controlled pneumatic rings to test how different contraction patterns affect emptying. The rig measures outlet pressure and the volume of liquid collected.
 
-[Mechanical design](#mechanical-design) · [Simulation](#simulation-and-bench-comparison) · [Control app](#control-app) · [Downloads](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases)
+[Mechanical design](#mechanical-design) · [Simulation](#simulation-and-bench-comparison) · [Control app](#control-app) · [Downloads](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases) · [Reuse and attribution](#copyright-and-licence)
 
 <p align="center">
   <a href="docs/images/test-rig.jpg"><img src="docs/images/test-rig.jpg" width="42%" alt="Full laboratory rig with the mounted phantom, outlet pressure transducer and collection cup on a load cell"></a>
@@ -193,4 +193,17 @@ The author thanks Professor Peter Xu for his research supervision and guidance, 
 
 ## Copyright and licence
 
-Copyright © 2026 Yuzhe Zhu for the original contributions of the author. The software and firmware are released under the MIT Licence (see `LICENSE`). The MIT Licence does not extend to the CAD models, engineering drawings, finite element models or experimental datasets unless explicitly stated otherwise. Third-party materials and pre-existing research contributions remain subject to their own ownership and licence terms; third-party software licences are listed in `THIRD_PARTY_NOTICES.md` and `licenses/` in each source folder.
+Copyright © 2026 Yuzhe Zhu for the author's original contributions.
+
+**Designs, data and other research materials.** You may use, copy, modify and redistribute the original research materials in this repository, including CAD and STL files, engineering drawings, finite element models and results, experimental datasets, photographs and figures. You may also build devices from the designs.
+
+To use these materials under this permission, **credit Yuzhe Zhu, name the project and link to this repository**. Include the credit with the material or in the accompanying documentation, paper, presentation or product credits.
+
+**Software and firmware.** The [MIT licence](LICENSE) covers the project software, firmware, analysis scripts and associated software documentation. You must retain the copyright and permission notices in all copies or substantial portions of the software. Please also cite this project when you use the software in your work.
+
+**Suggested credit**
+
+> Yuzhe Zhu (2026). *Design and Characterisation of a Gallbladder Phantom Driven by Soft Ring Actuators*. University of Auckland.<br>
+> <https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators>
+
+**Third-party materials.** These permissions apply only to contributions that Yuzhe Zhu has the right to license. Third-party materials and pre-existing contributions retain their own terms. See the [Windows notices](Source-Windows/THIRD_PARTY_NOTICES.md) and [macOS notices](Source-macOS/THIRD_PARTY_NOTICES.md).
