@@ -34,7 +34,7 @@ p,li{font-size:16px!important;line-height:1.85!important}h1{font-size:32px;margi
 <h3>1.3 Run from source</h3>
 <p>In <code>Source-macOS</code>, double-click <strong>Launch Python.command</strong>. It creates the virtual environment and installs the packages on first use.</p>
 <h3>1.4 If macOS blocks a file</h3>
-<p>The packaged app is unsigned. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands below do not require the launcher to be executable.</p>
+<p>The packaged app has no Apple Developer ID signature. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands below do not require the launcher to be executable.</p>
 <pre>python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python main.py</pre>

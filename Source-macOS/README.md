@@ -20,7 +20,7 @@ python3 -m venv .venv
 
 **Build locally.** Double-click **Build App.command** in the source folder. The new app appears next to that folder.
 
-The packaged app is unsigned. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands above do not require the launcher to be executable.
+The packaged app has no Apple Developer ID signature. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands above do not require the launcher to be executable.
 
 The Mega normally appears as `/dev/cu.usbmodem…`. If no port appears, check the USB data cable and the driver for the board.
 

@@ -23,7 +23,7 @@ The packaged download contains the app and selected user documentation. The sour
 
 Start CSV recording and Export CSV add the complete configuration of the actual run to every row; the existing sensor, calibration and cycle-count columns are kept. The Mega reports the configuration after it accepts a command, and it is matched to the sensor data by `run_id`, not taken from whatever the window shows at export time. Each run keeps its own configuration, also after a mode change or a new Start.
 
-The firmware in `Source/firmware/PumpControlMega/PumpControlMega.ino` must be uploaded for `firmware_confirmed` configurations. Data recorded with older firmware cannot be filled in afterwards; their `config_status` is `unavailable` and the parameters are empty. Before uploading, stop the outputs and quit the control software; in the Arduino IDE choose the Mega 2560 and its port; close the Serial Monitor before connecting again.
+The firmware in `Source-macOS/firmware/PumpControlMega/PumpControlMega.ino` must be uploaded for `firmware_confirmed` configurations. Data recorded with older firmware cannot be filled in afterwards; their `config_status` is `unavailable` and the parameters are empty. Before uploading, stop the outputs and quit the control software; in the Arduino IDE choose the Mega 2560 and its port; close the Serial Monitor before connecting again.
 
 Main columns (the `config_` prefix means the settings of this run, not the instantaneous output):
 

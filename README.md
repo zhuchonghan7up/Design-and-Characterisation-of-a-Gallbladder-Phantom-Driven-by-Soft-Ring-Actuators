@@ -136,7 +136,7 @@ The output is `Source-Windows\dist\Phantom Gallbladder Control\`. The scripts in
 
 **Packaged application (Apple silicon).** Download the macOS ZIP from [thesis-v1.0](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/releases/tag/thesis-v1.0), extract it and open **Phantom Gallbladder Control v1.0.app**. The application contains its own Python runtime. The original ZIP has an outdated build note. The `Source` folder and build scripts mentioned there are not part of that archive.
 
-For source code, firmware or an Intel Mac, download the [project files](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/archive/refs/heads/main.zip) and use [Source-macOS](Source-macOS/). The application is unsigned. Verify the download before use. If macOS blocks it, use the reviewed source or consult your IT administrator.
+For source code, firmware or an Intel Mac, download the [project files](https://github.com/zhuchonghan7up/Design-and-Characterisation-of-a-Gallbladder-Phantom-Driven-by-Soft-Ring-Actuators/archive/refs/heads/main.zip) and use [Source-macOS](Source-macOS/). The packaged app has no Apple Developer ID signature. Verify the download before use. If macOS blocks it, use the reviewed source or consult your IT administrator.
 
 **Run from source.** Double-click `Source-macOS/Launch Python.command`. The first run creates a virtual environment and installs the packages. The equivalent Terminal commands, from the `Source-macOS` folder, are:
 

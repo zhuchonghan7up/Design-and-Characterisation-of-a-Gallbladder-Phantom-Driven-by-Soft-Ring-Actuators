@@ -38,7 +38,7 @@ In `Source-macOS`, double-click **Launch Python.command**. It creates the virtua
 
 ### 1.4 If macOS blocks a file
 
-The packaged app is unsigned. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands below do not require the launcher to be executable.
+The packaged app has no Apple Developer ID signature. Check its origin and digest before use. If the system blocks it, use the reviewed source or contact your IT administrator. The Python commands below do not require the launcher to be executable.
 
 ```bash
 python3 -m venv .venv
