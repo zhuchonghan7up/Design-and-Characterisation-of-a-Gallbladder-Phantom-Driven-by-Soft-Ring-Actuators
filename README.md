@@ -92,8 +92,8 @@ Packaged applications are attached to the [Releases](../../releases) page rather
 
 ## Requirements
 
-- Arduino Mega 2560 Rev3, wired as described in the thesis (Appendix A)
-- Python 3.11 or later from [python.org](https://www.python.org/downloads/), only to run from source (tested: Python 3.13 x64 on Windows)
+- Arduino Mega 2560 Rev3, wired as described in the thesis (Appendix E)
+- Python 3.11–3.14 from [python.org](https://www.python.org/downloads/), only to run from source (tested: Python 3.13 x64 on Windows)
 - Python packages, installed automatically: PySide6-Essentials 6.12.0, pyserial 3.5, NumPy 2.3 or later
 - Arduino IDE 2 to upload the firmware
 - Desktop OpenGL 2.1 for the 3D view (Windows can also use software rendering)
